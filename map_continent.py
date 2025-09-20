@@ -28,21 +28,21 @@ def clean_and_split_line(line):
     return [name for name in items if name and name not in CONTINENTS]
 
 
-def determine_continents(value):
+def determine_geo_stuff(value, to):
     country_names = clean_and_split_line(value)
-    continent_names = []
+    results = []
 
     for country in country_names:
-        continent = cc.convert(names=country, to='continent_7')
+        continent = cc.convert(names=country, to=to)
         if continent != 'not found':
-            continent_names.append(continent)
+            results.append(continent)
 
     # remove duplicates
-    continent_names = list(set(continent_names))
-    if len(continent_names) == 0:
+    results = list(set(results))
+    if len(results) == 0:
         return None
 
-    return ','.join(continent_names)
+    return ','.join(results)
 
 
 def determine_category(text):
@@ -180,14 +180,18 @@ if __name__ == "__main__":
     print("## reading data")
     df = pd.read_csv('export.csv')
     print("## doing the math")
-    df['Continents'] = df['Geographic Locations'].apply(determine_continents)
-    # print(df[['Geographic Locations', 'Continents']])
+    df['ISO3 country'] = df['Geographic Locations'].apply(lambda value: determine_geo_stuff(value, 'ISO3'))
+    df['Continents'] = df['Geographic Locations'].apply(lambda value: determine_geo_stuff(value, 'continent_7'))
+    df['Natural Hazard Category'] = df['Natural Hazards'].apply(determine_category)
+
+    # print some columns
+    # print(df[['Geographic Locations', 'Continents', 'ISO3 country']])
+
     # print("rows with missing continent(s):")
     # print(df[df['Continents'].isnull()])
 
-    df['Natural Hazard Category'] = df['Natural Hazards'].apply(determine_category)
     # print(df[df['Natural Hazard Category'].isnull()][['Natural Hazards', 'Natural Hazard Category']])
-    print(df[['Natural Hazards', 'Natural Hazard Category']])
+    # print(df[['Natural Hazards', 'Natural Hazard Category']])
 
     plot_natural_hazards_by_continent(df)
 
