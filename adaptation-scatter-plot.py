@@ -101,15 +101,10 @@ for t in ADAPT_TYPES:
     if sub.empty:
         continue
     sub = sub.sort_values("Year")
-    ax.plot(
-        sub["Year"],
-        sub["Count"],
-        label=t,
-        # s=50,
-        color=type_to_color[t],
-        # edgecolor="black",
-        # linewidth=0.5,
-    )
+    # LINE PLOT
+    ax.plot(sub["Year"], sub["Count"], label=t, color=type_to_color[t])
+    # SCATTER PLOT
+    # ax.scatter(sub["Year"], sub["Count"], label=t, s=50, color=type_to_color[t], edgecolor="black", linewidth=0.5)
 
 # --- NEW: y-axis starts at 0
 ax.set_ylim(bottom=0)
