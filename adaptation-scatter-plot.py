@@ -98,8 +98,8 @@ years_sorted = sorted(counts["Year"].unique())
 
 for t in ADAPT_TYPES:
     sub = counts[counts["Type"] == t]
-    if sub.empty:
-        continue
+    # if sub.empty:
+    #     continue
     sub = sub.sort_values("Year")
     # LINE PLOT
     ax.plot(sub["Year"], sub["Count"], label=t, color=type_to_color[t])
