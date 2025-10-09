@@ -14,6 +14,101 @@ CONTINENTS = {
     "Central America", "Middle East"
 }
 
+# define categories
+CATEGORIES_NATURAL_HAZARDS = {
+    "flood": ["flood"],
+    "drought": ["drought"],
+}
+
+CATEGORIES_URBAN_PROBLEMS = {
+    "Environmental": [
+        "urban heat island", "air pollution", "particulate", "smog",
+        "loss of green space", "vegetation loss", "deforestation",
+        "wetland loss", "riparian removal", "blue-green space shrinkage",
+        "biodiversity loss", "urban runoff pollution", "stormwater pollution",
+        "non-point source", "eutrophication", "industrial effluent",
+        "sewage discharge", "nutrient loads", "heavy metals", "oil/chemicals",
+        "microplastics", "salinization", "salt accumulation",
+        "land subsidence", "sea level rise", "coastal erosion",
+        "tidal backwater", "low-lying topography", "floodplain",
+        "water scarcity", "drought", "groundwater depletion",
+        "aquifer over-extraction", "reduced recharge",
+        "channelization", "river artificialization",
+        "hydromorphological degradation", "culverting", "stream burial",
+        "erosion", "sedimentation", "impervious surfaces",
+        "sealed surfaces", "surface sealing", "reduced infiltration",
+        "runoff increase", "low-permeability", "compacted soil"
+    ],
+
+    "Social": [
+        "informal settlements", "slums", "squatting", "illegal housing",
+        "semi-underground housing", "overcrowding", "hazard-prone areas",
+        "basement apartments", "inequality", "poverty", "marginalization",
+        "socioeconomic vulnerability", "housing shortage", "gentrification",
+        "tourism pressure", "lack of public awareness", "low risk awareness",
+        "public complacency", "over-irrigation", "inequitable distribution",
+        "limited service access", "unreliable supply", "intermittent supply",
+        "tenure insecurity", "unclear land tenure", "public health",
+        "high population density"
+    ],
+
+    "Institutional": [
+        "fragmented governance", "institutional fragmentation", "siloed",
+        "lack of coordination", "cross-sectoral", "inter-agency",
+        "jurisdictional conflicts", "centralized governance", "top-down",
+        "weak institutions", "poor urban planning", "weak enforcement",
+        "regulatory gaps", "outdated building codes", "restrictive regulatory framework",
+        "planning lock-in", "path dependence", "limited capacity", "skills gap",
+        "lack of data", "limited monitoring", "information gaps",
+        "risk communication", "low public engagement", "corruption",
+        "clientelism", "mismanagement", "bureaucratic inertia",
+        "institutional inertia", "over-allocated water rights",
+        "fragmented water rights", "allocation conflicts",
+        "tariff structure", "low tariffs", "cost-recovery policy", "pricing reform"
+    ],
+
+    "Economic": [
+        "funding constraints", "budget constraints", "limited resources",
+        "underinvestment", "high costs", "rising infrastructure costs",
+        "affordability", "rate design", "revenue instability",
+        "non-revenue water", "nrw", "leakage losses", "physical losses",
+        "inefficient distribution", "evaporation losses", "high water demand",
+        "industrial demand", "tourism demand", "commercial runoff",
+        "high land values", "land scarcity", "development pressure", "nimby",
+        "high energy consumption", "operating costs", "maintenance backlogs"
+    ],
+
+    "Infrastructural": [
+        "inadequate drainage", "insufficient drainage capacity",
+        "undersized pipes", "obsolete drainage", "grey infrastructure rigidity",
+        "ms4", "gullies", "catch basins", "blocked inlets", "clogged drains",
+        "siltation", "drainage bottlenecks", "lack of outlets",
+        "combined sewer system", "cso", "combined sewer overflow",
+        "sewer surcharge", "insufficient sewer capacity", "illegal connections",
+        "infiltration/inflow", "sanitation deficits", "untreated wastewater",
+        "aging infrastructure", "aging pipes", "leakage", "pipe bursts",
+        "meter inaccuracies", "intermittent supply", "low storage",
+        "pump failures", "pressure deficiency", "degraded infrastructure",
+        "legacy infrastructure", "poor maintenance", "low design standards",
+        "structural failure", "malfunctioning pumps", "malfunctioning gates",
+        "culverts", "buried streams", "hard-engineered channels", "quay walls",
+        "bulkheads", "limited space for infrastructure", "narrow streets",
+        "congested underground utilities", "limited right-of-way",
+        "retrofit constraints", "low adoption of suds",
+        "lack of green infrastructure", "limited detention/retention",
+        "limited infiltration facilities", "poor o&m", "lack of maintenance",
+        "defective valves", "faulty pumps", "overflow pollution",
+        "warning system gaps", "power outages affecting water"
+    ],
+}
+
+# optional tie-breaker if multiple categories match
+CATEGORY_PRIORITY = [
+    "Infrastructural", "Institutional", "Environmental", "Social", "Economic"
+]
+
+
+
 
 def clean_and_split_line(line):
     """
@@ -47,19 +142,13 @@ def determine_geo_stuff(value, to):
     return ','.join(results)
 
 
-def determine_category(text):
+def determine_category(text, categories):
     """
     Categorize a text string based on keyword matching (case-insensitive).
     Returns a comma-separated list of matching categories, or None if no matches found.
     """
     if pd.isna(text) or not isinstance(text, str):
         return None
-
-    # define categories
-    categories = {
-        "flood": ["flood"],
-        "drought": ["drought"],
-    }
 
     # case-insensitive search
     search_text = text.lower()
@@ -75,8 +164,8 @@ def determine_category(text):
 
     if len(matched_categories) == 0: return None
     if len(matched_categories) == 1: return matched_categories[0]
-    if len(matched_categories) == 2: return "both"
-    raise Exception("wtf?")
+    # if len(matched_categories) == 2: return "both"
+    # raise Exception("wtf?")
     # Return a comma-separated list or None if no matches
     return ','.join(matched_categories) if matched_categories else None
 
@@ -266,10 +355,12 @@ if __name__ == "__main__":
     print("## doing the math")
     df['ISO3 country'] = df['Geographic Locations'].apply(lambda value: determine_geo_stuff(value, 'ISO3'))
     df['Continents'] = df['Geographic Locations'].apply(lambda value: determine_geo_stuff(value, 'continent_7'))
-    df['Natural Hazard Category'] = df['Natural Hazards'].apply(determine_category)
+    df['Natural Hazard Category'] = df['Natural Hazards'].apply(lambda value: determine_category(value, CATEGORIES_NATURAL_HAZARDS))
+    df['Urban Problem Categories'] = df['Urban Problems'].apply(lambda value: determine_category(value, CATEGORIES_URBAN_PROBLEMS))
 
     # print some columns
     # print(df[['Geographic Locations', 'Continents', 'ISO3 country']])
+    print(df[['Urban Problems', 'Urban Problem Categories']])
 
     # print("rows with missing continent(s):")
     # print(df[df['Continents'].isnull()])
@@ -277,7 +368,7 @@ if __name__ == "__main__":
     # print(df[df['Natural Hazard Category'].isnull()][['Natural Hazards', 'Natural Hazard Category']])
     # print(df[['Natural Hazards', 'Natural Hazard Category']])
 
-    plot_natural_hazards_by_continent(df)
-    plot_natural_hazards_by_continent_stacked(df)
+    # plot_natural_hazards_by_continent(df)
+    # plot_natural_hazards_by_continent_stacked(df)
 
     print("## done")
