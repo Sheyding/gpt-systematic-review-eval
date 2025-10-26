@@ -3,16 +3,7 @@ import ast
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib import cm
-import country_converter as coco
-import re
 import math
-
-cc = coco.CountryConverter()
-
-CONTINENTS = {
-    "Africa", "Asia", "Europe", "North America", "South America", "Oceania", "Antarctica",
-    "Central America", "Middle East"
-}
 
 # ==== CONFIG ====
 CSV_PATH = "export.csv"  # <-- change to your CSV path
@@ -51,37 +42,6 @@ def parse_json_cell(cell):
         except Exception:
             return []
 
-def clean_and_split_line(line):
-    """
-    Remove all parentheses and their content first,
-    then split by commas and clean.
-    """
-    # Remove all parentheses and their content
-    line_no_parens = re.sub(r"\(.*?\)", "", line)
-
-    # Now split by commas and clean each name
-    items = [item.strip() for item in re.split('[,;]', line_no_parens)]
-
-    # drop continents that the LLM put in there
-    return [name for name in items if name and name not in CONTINENTS]
-
-
-def determine_geo_stuff(value, to):
-    country_names = clean_and_split_line(value)
-    results = []
-
-    for country in country_names:
-        continent = cc.convert(names=country, to=to)
-        if continent != 'not found':
-            results.append(continent)
-
-    # remove duplicates
-    results = list(set(results))
-    if len(results) == 0:
-        return None
-
-    return ','.join(results)
-
 def split_continents(cell):
     """Return list of continents from a comma-separated cell; empty list if none."""
     if pd.isna(cell):
@@ -96,19 +56,6 @@ def split_continents(cell):
 
 # ==== LOAD DATA ====
 df = pd.read_csv(CSV_PATH)
-
-# If you already have a 'Continents' column in the CSV, keep it.
-# Otherwise, build it from 'Geographic Locations' (keeps your original behavior).
-if CONTINENT_COL not in df.columns or df[CONTINENT_COL].isna().all():
-    if 'Geographic Locations' in df.columns:
-        df[CONTINENT_COL] = df['Geographic Locations'].apply(lambda v: determine_geo_stuff(v, 'continent_7'))
-    else:
-        df[CONTINENT_COL] = None  # fallback
-
-# Coerce Year cleanly
-df[YEAR_COL] = pd.to_numeric(df[YEAR_COL], errors="coerce")
-df = df.dropna(subset=[YEAR_COL]).copy()
-df[YEAR_COL] = df[YEAR_COL].astype(int)
 
 # ==== BUILD (Year, Type, Continent) records where the TYPE APPEARS AT LEAST ONCE IN THE ROW ====
 records = []
