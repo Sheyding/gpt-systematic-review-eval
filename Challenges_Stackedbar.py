@@ -9,14 +9,14 @@ YEAR_COL = "Year"
 ADAPT_COL = "Adaptation Measures & Challenges"
 
 CHALLENGES_TYPES = {
+    "structural/physical": ["structural/physical"],
+    "institutional": ["institutional", "institutional/policy"],
+    "technical": ["operational", "technical", "technical/physical", "technological"],
+    "social": ["behavioral/social", "social", "social/behavorial", "socio-economic", "communicaton/information"],
+    "ecosystem-based": ["ecosystem-based"],
     "anticipatory": ["anticipatory", "cognitive"],
     # "reactive": ["reactive"],
     "economic": ["economic", "economic/financial", "financial", "market/ commercial"],
-    "ecosystem-based": ["ecosystem-based"],
-    "institutional": ["institutional", "institutional/policy"],
-    "social": ["behavioral/social", "social", "social/behavorial", "socio-economic", "communicaton/information"],
-    "structural/physical": ["structural/physical"],
-    "technical": ["operational", "technical", "technical/physical", "technological"]
 }
 
 
@@ -129,10 +129,10 @@ def plot_challenges_stackedbar(
     )
 
     years_sorted = list(wide.index)
-    ax.set_title("Publications per year mentioning at least one adaptation challenge type")
+    ax.set_title("Publications mentioning adaptation challenge type")
     ax.set_xlabel("")
     ax.set_ylabel("Number of mentions")
-    ax.legend(title="Type", bbox_to_anchor=(1.05, 1), loc="upper left")
+    ax.legend(title="Type", loc="upper left")
     ax.grid(axis="y", linestyle="--", alpha=0.3)
     ax.set_ylim(bottom=0)
     ax.set_xlim(-0.5, len(years_sorted) - 0.5)

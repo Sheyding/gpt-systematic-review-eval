@@ -126,7 +126,7 @@ def plot_adaptation_measures_stackedbar(
     ax.set_title("Publications mentioning adaptation measures by type")
     ax.set_xlabel("")
     ax.set_ylabel("Number of mentions")
-    ax.legend(title="Type", bbox_to_anchor=(1.05, 1), loc="upper left")
+    ax.legend(title="Type", loc="upper left")
     ax.grid(axis="y", linestyle="--", alpha=0.3)
 
     ax.set_ylim(bottom=0)

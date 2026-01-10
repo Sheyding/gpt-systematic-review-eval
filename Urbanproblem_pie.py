@@ -1,4 +1,5 @@
 import json
+from itertools import chain
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -6,6 +7,20 @@ from matplotlib.patches import Patch
 
 # Define problem categories
 ALL_CATEGORIES = ['social', 'economic', 'infrastructural', 'institutional', 'environmental']
+
+def get_urban_problem_colors():
+    cmap = plt.get_cmap("viridis")
+    if len(ALL_CATEGORIES) > 1:
+        return [cmap(i / (len(ALL_CATEGORIES) - 1)) for i in range(len(ALL_CATEGORIES))]
+    return [cmap(0.5)]
+
+
+def get_urban_problem_legend_handles():
+    colors = get_urban_problem_colors()
+    return [
+        Patch(facecolor=colors[i], label=cat.capitalize())
+        for i, cat in enumerate(ALL_CATEGORIES)
+    ]
 
 
 def plot_urban_problems_pies(
@@ -48,16 +63,12 @@ def plot_urban_problems_pies(
 
     count_df = pd.DataFrame(continent_counts).fillna(0)
     count_df = count_df.reindex(ALL_CATEGORIES)
-    color_map = {
-        'environmental': '#1993d3',
-        'social': '#d9570f',
-        'economic': '#7b6fbf',
-        'infrastructural': '#8e9c41',
-        'institutional': '#cf4f9d',
-    }
-    colors = [color_map.get(category, '#808080') for category in ALL_CATEGORIES]
+    colors = get_urban_problem_colors()
 
-    flat_axes = list(axes.flatten())
+    if hasattr(axes, "flatten"):
+        flat_axes = list(axes.flatten())
+    else:
+        flat_axes = list(chain.from_iterable(axes))
     fig = flat_axes[0].figure
     continent_names = list(count_df.columns)
     for ax, continent in zip(flat_axes, continent_names):
@@ -69,10 +80,7 @@ def plot_urban_problems_pies(
         ax.set_axis_off()
 
     if show_legend:
-        legend_handles = [
-            Patch(facecolor=colors[i], label=cat.capitalize())
-            for i, cat in enumerate(ALL_CATEGORIES)
-        ]
+        legend_handles = get_urban_problem_legend_handles()
         fig.legend(
             handles=legend_handles,
             title='Problem Type',
