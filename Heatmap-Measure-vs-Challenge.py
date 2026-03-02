@@ -160,6 +160,9 @@ for i in range(assoc_strength_df.shape[0]):
     for j in range(assoc_strength_df.shape[1]):
         val = assoc_strength_df.iat[i, j]
         p_val = p_values_df.iat[i, j]
+        if not np.isfinite(val):
+            annotations[i, j] = ""
+            continue
         if p_val < 0.05:
             annotations[i, j] = f"{val:.2f}*"
         else:
@@ -198,15 +201,31 @@ plt.show()
 # PLOT association strength
 plt.figure(figsize=(10, 6))
 
+assoc_plot_df = assoc_strength_df.replace([np.inf, -np.inf], np.nan)
+valid_vals = assoc_plot_df.to_numpy()[np.isfinite(assoc_plot_df.to_numpy())]
+if valid_vals.size:
+    raw_vmin = float(valid_vals.min())
+    raw_vmax = float(valid_vals.max())
+    max_dev = max(abs(1.0 - raw_vmin), abs(raw_vmax - 1.0))
+    vmin = max(0.0, 1.0 - max_dev)
+    vmax = 1.0 + max_dev
+else:
+    vmin, vmax = 0.5, 1.5
+
+assoc_norm = colors.TwoSlopeNorm(vmin=vmin, vcenter=1.0, vmax=vmax)
+
 ax = sns.heatmap(
-    assoc_strength_df,
+    assoc_plot_df,
     annot=annotations,  # Use custom annotations with asterisks
     fmt="s",
     cmap="PiYG",
-    norm=colors.LogNorm(vmin=assoc_strength_df.values.min(), vmax=8),
-    cbar_kws={"label": "Association"},
+    norm=assoc_norm,
+    linewidths=0.5,
+    linecolor="white",
+    mask=assoc_plot_df.isna(),
+    cbar_kws={"label": "Observed / expected", "shrink": 0.9},
 )
-# plt.title("Adaptation Measures vs. Adaptation Challenge")
+plt.title("Association Strength (centered at 1.0)")
 plt.xlabel("Adaptation Challenge Type")
 plt.ylabel("Adaptation Measures Type")
 
@@ -218,11 +237,6 @@ y_labels = list(heatmap_data.index)
 # ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
 ax.set_xticklabels(x_labels, rotation=45, ha="right")
 ax.set_yticklabels(y_labels, rotation=0)
-
-tick_values = [0.12, 0.25, 0.5, 1.0, 2, 4, 8]
-cbar = ax.collections[0].colorbar
-cbar.set_ticks(tick_values)
-cbar.set_ticklabels(["0.12", "0.25", "0.5", "1.0", "2.0", "4.0", "8.0"])
 
 plt.tight_layout()
 plt.savefig("MaeasvsChall Heat map_associations.svg", bbox_inches="tight")
