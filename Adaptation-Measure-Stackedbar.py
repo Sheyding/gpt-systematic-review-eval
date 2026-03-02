@@ -19,6 +19,7 @@ ADAPT_TYPES = [
     "reactive",
 ]
 
+
 # ==== HELPERS ====
 def parse_json_cell(cell):
     """Parse the JSON-like payload robustly."""
@@ -39,11 +40,13 @@ def parse_json_cell(cell):
         except Exception:
             return []
 
+
 def measures_counts_table(
     csv_path=CSV_PATH,
     year_col=YEAR_COL,
     adapt_col=ADAPT_COL,
     min_year=2011,
+    unique_per_row=False,
 ):
     df = pd.read_csv(csv_path)
 
@@ -52,7 +55,9 @@ def measures_counts_table(
     df = df.dropna(subset=[year_col]).copy()
     df[year_col] = df[year_col].astype(int)
 
-    # Build (Year, Type) records where the TYPE appears at least once in the row.
+    # Build (Year, Type) records.
+    # - unique_per_row=True: count each TYPE at most once per row.
+    # - unique_per_row=False: count every TYPE occurrence in each row.
     records = []
     for _, row in df.iterrows():
         year = int(row[year_col])
@@ -68,10 +73,14 @@ def measures_counts_table(
                     m_types = [m_types]
                 for t in m_types:
                     if t in ADAPT_TYPES:
-                        present_types.add(t)
+                        if unique_per_row:
+                            present_types.add(t)
+                        else:
+                            records.append({"Year": year, "Type": t})
 
-        for t in present_types:
-            records.append({"Year": year, "Type": t})
+        if unique_per_row:
+            for t in present_types:
+                records.append({"Year": year, "Type": t})
 
     if not records:
         raise ValueError(
@@ -83,12 +92,15 @@ def measures_counts_table(
     counts = (
         long_df.groupby(["Year", "Type"])
         .size()
-        .reset_index(name="Count")
+        .reset_index()
+        .rename(columns={0: "Count"})
         .sort_values(["Year", "Type"])
     )
 
     counts = counts[counts["Year"] >= min_year].copy()
-    wide = counts.pivot(index="Year", columns="Type", values="Count").fillna(0).astype(int)
+    wide = (
+        counts.pivot(index="Year", columns="Type", values="Count").fillna(0).astype(int)
+    )
     wide = wide.reindex(columns=ADAPT_TYPES, fill_value=0)
 
     return wide
@@ -100,18 +112,22 @@ def plot_adaptation_measures_stackedbar(
     year_col=YEAR_COL,
     adapt_col=ADAPT_COL,
     min_year=2011,
+    unique_per_row=False,
     colormap="plasma",
     show_table=False,
+    title=None,
 ):
     wide = measures_counts_table(
         csv_path=csv_path,
         year_col=year_col,
         adapt_col=adapt_col,
         min_year=min_year,
+        unique_per_row=unique_per_row,
     )
 
     if show_table:
-        print("\nCounts table (Year x Type):")
+        mode = "unique per row" if unique_per_row else "all occurrences"
+        print(f"\nCounts table (Year x Type) - {mode}:")
         print(wide.reindex(columns=ADAPT_TYPES, fill_value=0))
 
     wide.plot(
@@ -123,7 +139,8 @@ def plot_adaptation_measures_stackedbar(
     )
 
     years_sorted = list(wide.index)
-   # ax.set_title("Publications mentioning adaptation measures by type")
+    if title:
+        ax.set_title(title)
     ax.set_xlabel("")
     ax.set_ylabel("Number of mentions")
     ax.legend(title="Type", loc="upper left")
@@ -138,9 +155,19 @@ def plot_adaptation_measures_stackedbar(
 
 
 if __name__ == "__main__":
-    fig, ax = plt.subplots(figsize=(10, 6))
-    plot_adaptation_measures_stackedbar(ax, show_table=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6), sharey=False)
+    plot_adaptation_measures_stackedbar(
+        ax1,
+        unique_per_row=True,
+        show_table=True,
+        title="Type counted once per publication",
+    )
+    plot_adaptation_measures_stackedbar(
+        ax2,
+        unique_per_row=False,
+        show_table=True,
+        title="Every type occurrence counted",
+    )
     plt.tight_layout()
-    plt.xticks(rotation=45)
-    plt.savefig("adp_measure_stacked_bar.svg", bbox_inches="tight")
+    plt.savefig("adp_measure_stacked_bar_both.svg", bbox_inches="tight")
     plt.show()
