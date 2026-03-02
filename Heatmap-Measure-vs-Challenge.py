@@ -12,24 +12,30 @@ import matplotlib.colors as colors
 # Configuration
 # -----------------------------
 # Fixed categories for axes
-#x_categories = {
-   # "anticipatory",
-   # "reactive",
-   # "economic",
-   # "ecosystem-based",
-   # "institutional/policy",
-   # "behavioral/social",
-   # "structural/physical",
-   # "technological"
-#}
+# x_categories = {
+# "anticipatory",
+# "reactive",
+# "economic",
+# "ecosystem-based",
+# "institutional/policy",
+# "behavioral/social",
+# "structural/physical",
+# "technological"
+# }
 x_categories = {
-    "anticipatory":["anticipatory", "cognitive"],
-    "ecosystem-based":["ecosystem-based"],
-    "institutional":["institutional", "institutional/policy"],
-    "social":["behavioral/social", "social", "social/behavorial", "socio-economic", "communicaton/information"],
-    "structural/physical":["structural/physical"],
-    "technical":["operational", "technical", "technical/physical", "technological"],
-    "economic":["economic", "economic/financial", "financial", "market/ commercial"]
+    "anticipatory": ["anticipatory", "cognitive"],
+    "ecosystem-based": ["ecosystem-based"],
+    "institutional": ["institutional", "institutional/policy"],
+    "social": [
+        "behavioral/social",
+        "social",
+        "social/behavorial",
+        "socio-economic",
+        "communicaton/information",
+    ],
+    "structural/physical": ["structural/physical"],
+    "technical": ["operational", "technical", "technical/physical", "technological"],
+    "economic": ["economic", "economic/financial", "financial", "market/ commercial"],
 }
 
 y_categories = [
@@ -44,8 +50,7 @@ y_categories = [
 
 # Custom 3-color gradient
 custom_cmap = LinearSegmentedColormap.from_list(
-    "custom_3color_cmap",
-    ["#c6aecf","#f5ea9e", "#008B8D"]
+    "custom_3color_cmap", ["#c6aecf", "#f5ea9e", "#008B8D"]
 )
 # -----------------------------
 # Load the data
@@ -57,54 +62,66 @@ df = df[pd.to_numeric(df["Year"], errors="coerce") > 2010]
 # -----------------------------
 # Initialize a matrix for counts
 # -----------------------------
-#heatmap_data = pd.DataFrame(0, index=y_categories, columns=x_categories)
+# heatmap_data = pd.DataFrame(0, index=y_categories, columns=x_categories)
 heatmap_data = pd.DataFrame(0, index=list(y_categories), columns=list(x_categories))
-measure_counts=defaultdict(int)
-challenges_counts=defaultdict(int)
+measure_counts = defaultdict(int)
+challenges_counts = defaultdict(int)
 
 # -----------------------------
 # Iterate over rows and count matches
 # -----------------------------
 for i, row in df.iterrows():
     try:
-        measures = json.loads(row['Adaptation Measures & Challenges'])
-        challenge = json.loads(row['Adaptation Measures & Challenges'])
+        measures = json.loads(row["Adaptation Measures & Challenges"])
     except (json.JSONDecodeError, TypeError):
         continue  # Skip malformed rows
 
     for m in measures:
-        challenges_types = set()
-        for c in m.get("challenges"):
-            challenges_types.update(c.get("type", []))
-            for x_type, keywords in x_categories.items():
-                if set(c.get("type", [])).intersection(keywords):
-                   challenges_counts[x_type] += 1
-        for y_type in y_categories:
-            if y_type in m.get("type", []):
-                measure_counts[y_type] += 1
-                for x_type, keywords in x_categories.items():
-                    if challenges_types.intersection(keywords):
-                        heatmap_data.loc[y_type, x_type] += 1
-                        #if x_type=="reactive":
-                           # print(i,row)
-            
+        m_types = m.get("type", [])
+        if isinstance(m_types, str):
+            m_types = [m_types]
 
-    #print(i, challenges_types)
+        y_types_in_measure = [y_type for y_type in y_categories if y_type in m_types]
+        for y_type in y_types_in_measure:
+            measure_counts[y_type] += 1
+
+        for c in m.get("challenges", []):
+            if not isinstance(c, dict):
+                continue
+            c_types = c.get("type", [])
+            if isinstance(c_types, str):
+                c_types = [c_types]
+            c_types_set = set(c_types)
+
+            for x_type, keywords in x_categories.items():
+                if c_types_set.intersection(keywords):
+                    challenges_counts[x_type] += 1
+                    for y_type in y_types_in_measure:
+                        heatmap_data.loc[y_type, x_type] += 1
+                        # if x_type=="reactive":
+                        # print(i,row)
+
+    # print(i, challenges_types)
     # Update count if a combination exists
 
 print(measure_counts)
 print(challenges_counts)
+
 
 def improved_association_strength_with_significance(df):
     # Marginal sums and total
     row_sums = df.sum(axis=1)
     col_sums = df.sum(axis=0)
     total = df.values.sum()
-    
+
     n_rows, n_cols = df.shape
-    assoc_strength = pd.DataFrame(np.zeros((n_rows, n_cols)), index=df.index, columns=df.columns)
-    p_values = pd.DataFrame(np.zeros((n_rows, n_cols)), index=df.index, columns=df.columns)
-    
+    assoc_strength = pd.DataFrame(
+        np.zeros((n_rows, n_cols)), index=df.index, columns=df.columns
+    )
+    p_values = pd.DataFrame(
+        np.zeros((n_rows, n_cols)), index=df.index, columns=df.columns
+    )
+
     for i in range(n_rows):
         for j in range(n_cols):
             observed = df.iat[i, j]
@@ -124,7 +141,10 @@ def improved_association_strength_with_significance(df):
             p_values.iat[i, j] = p
     return assoc_strength, p_values
 
-assoc_strength_df, p_values_df = improved_association_strength_with_significance(heatmap_data)
+
+assoc_strength_df, p_values_df = improved_association_strength_with_significance(
+    heatmap_data
+)
 
 # Add significance flag (True if p < 0.05)
 significance_df = p_values_df < 0.05
@@ -145,7 +165,9 @@ for i in range(assoc_strength_df.shape[0]):
         else:
             annotations[i, j] = f"{val:.2f}"
 
-annotations = pd.DataFrame(annotations, index=assoc_strength_df.index, columns=assoc_strength_df.columns)
+annotations = pd.DataFrame(
+    annotations, index=assoc_strength_df.index, columns=assoc_strength_df.columns
+)
 
 # -----------------------------
 # Plot the heatmap
@@ -154,29 +176,23 @@ annotations = pd.DataFrame(annotations, index=assoc_strength_df.index, columns=a
 # PLOT raw counts
 plt.figure(figsize=(10, 6))
 ax = sns.heatmap(
-    heatmap_data,
-    annot=True,
-    fmt="d",
-    cmap=custom_cmap,
-    cbar_kws={'label': 'Count'}
+    heatmap_data, annot=True, fmt="d", cmap=custom_cmap, cbar_kws={"label": "Count"}
 )
 plt.title("Adaptation Measures vs. Adaptation Challenge")
 plt.xlabel("Adaptation Challenge Type")
 plt.ylabel("Adaptation Measures Type")
 
-# Create x-axis labels with counts
-x_labels = [f"{label}\n(n={challenges_counts[label]})" for label in heatmap_data.columns]
-
-# Create y-axis labels with counts
-y_labels = [f"{label}\n(n={measure_counts[label]})" for label in heatmap_data.index]
+# Create axis labels without totals
+x_labels = list(heatmap_data.columns)
+y_labels = list(heatmap_data.index)
 
 # Make y-axis labels horizontal
-#ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
-ax.set_xticklabels(x_labels, rotation=45, ha='right')
+# ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
+ax.set_xticklabels(x_labels, rotation=45, ha="right")
 ax.set_yticklabels(y_labels, rotation=0)
 
 plt.tight_layout()
-plt.savefig("MaeasvsChall Heat map_count.svg", bbox_inches='tight')
+plt.savefig("MaeasvsChall Heat map_count.svg", bbox_inches="tight")
 plt.show()
 
 # PLOT association strength
@@ -185,24 +201,22 @@ plt.figure(figsize=(10, 6))
 ax = sns.heatmap(
     assoc_strength_df,
     annot=annotations,  # Use custom annotations with asterisks
-    fmt="s",            
+    fmt="s",
     cmap="PiYG",
     norm=colors.LogNorm(vmin=assoc_strength_df.values.min(), vmax=8),
-    cbar_kws={'label': 'Association'}
+    cbar_kws={"label": "Association"},
 )
-#plt.title("Adaptation Measures vs. Adaptation Challenge")
+# plt.title("Adaptation Measures vs. Adaptation Challenge")
 plt.xlabel("Adaptation Challenge Type")
 plt.ylabel("Adaptation Measures Type")
 
-# Create x-axis labels with counts
-x_labels = [f"{label}\n(n={challenges_counts[label]})" for label in heatmap_data.columns]
-
-# Create y-axis labels with counts
-y_labels = [f"{label}\n(n={measure_counts[label]})" for label in heatmap_data.index]
+# Create axis labels without totals
+x_labels = list(heatmap_data.columns)
+y_labels = list(heatmap_data.index)
 
 # Make y-axis labels horizontal
-#ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
-ax.set_xticklabels(x_labels, rotation=45, ha='right')
+# ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
+ax.set_xticklabels(x_labels, rotation=45, ha="right")
 ax.set_yticklabels(y_labels, rotation=0)
 
 tick_values = [0.12, 0.25, 0.5, 1.0, 2, 4, 8]
@@ -211,5 +225,5 @@ cbar.set_ticks(tick_values)
 cbar.set_ticklabels(["0.12", "0.25", "0.5", "1.0", "2.0", "4.0", "8.0"])
 
 plt.tight_layout()
-plt.savefig("MaeasvsChall Heat map_associations.svg", bbox_inches='tight')
+plt.savefig("MaeasvsChall Heat map_associations.svg", bbox_inches="tight")
 plt.show()
