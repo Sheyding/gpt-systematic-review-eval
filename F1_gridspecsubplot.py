@@ -31,13 +31,13 @@ plt.rcParams.update({"axes.titlesize": 12, "font.size": 10})
 
 fig = plt.figure(figsize=(16, 10))
 
-# Create a GridSpec with 2 rows and 3 columns
-gs = gridspec.GridSpec(2, 3, height_ratios=[1, 2], width_ratios=[1, 1, 2])
+# Create a GridSpec with 2 rows and 3 equal-width columns
+gs = gridspec.GridSpec(2, 3, height_ratios=[1, 2], width_ratios=[1, 1, 1])
 
 # First row
-ax1 = fig.add_subplot(gs[0, 0])  # First 25%
-ax2 = fig.add_subplot(gs[0, 1])  # Second 25%
-ax3 = fig.add_subplot(gs[0, 2])  # 50%
+ax1 = fig.add_subplot(gs[0, 0])
+ax2 = fig.add_subplot(gs[0, 1])
+ax3 = fig.add_subplot(gs[0, 2])
 
 # Second row (span all columns)
 ax4 = fig.add_subplot(gs[1, :], projection=ccrs.PlateCarree())  # Full width

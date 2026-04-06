@@ -1,41 +1,73 @@
-# Generated from: PopulationP2.ipynb
-# Converted at: 2026-04-06T15:30:05.862Z
-# Next step (optional): refactor into modules & generate tests with RunCell
-# Quick start: pip install runcell
-
-import pandas as pd
-import matplotlib.pyplot as plt
 import re
+
+import matplotlib.pyplot as plt
+import pandas as pd
+
+from HazContiStBar import determine_category
+
+
+POPULATION_ORDER = ["<1 million", "1–5 million", "5–10 million", ">10 million"]
+POPULATION_PATTERNS = {
+    "<1 million": r"<1 million|\(<1 million\)",
+    "1–5 million": r"1[–-]5 million",
+    "5–10 million": r"5[–-]10 million",
+    ">10 million": r">10 million",
+}
+
+
+def get_population_categories(text):
+    if pd.isna(text) or not isinstance(text, str):
+        return []
+
+    return [
+        category
+        for category in POPULATION_ORDER
+        if re.findall(POPULATION_PATTERNS[category], text)
+    ]
 
 
 def plot_case_study_city_populations(ax):
-    # Load CSV
-    df = pd.read_csv("Population.csv")
-    categories = ["<1 million", "1–5 million", "5–10 million", ">10 million"]
+    font_size = plt.rcParams["font.size"] + 2
+    df = pd.read_csv("export.csv")
+    df["Natural Hazard Category"] = df["Natural Hazards"].apply(determine_category)
+    df["Population Categories"] = df["Population"].apply(get_population_categories)
 
-    # Flatten all rows into one big string list
-    all_text = " ".join(df["Population"].astype(str).tolist())
-
-    # Create regex patterns for each category
-    # Note: we handle both "1–5" (en dash) and "1-5" (hyphen) variations
-    patterns = {
-        "<1 million": r"<1 million|\(<1 million\)",
-        "1–5 million": r"1[–-]5 million",
-        "5–10 million": r"5[–-]10 million",
-        ">10 million": r">10 million",
+    hazard_order = ["flood", "drought", "both"]
+    color_map = {"flood": "#94a4c7", "drought": "#cad2e3", "both": "#76839f"}
+    population_hazards = {
+        category: {hazard: 0 for hazard in hazard_order}
+        for category in POPULATION_ORDER
     }
 
-    # Count occurrences
-    counts = {}
-    for cat, pat in patterns.items():
-        counts[cat] = len(re.findall(pat, all_text))
+    for _, row in df.iterrows():
+        hazard = row["Natural Hazard Category"]
+        population_categories = row["Population Categories"]
 
-    # Plot horizontal bar chart
-    ax.barh(counts.keys(), counts.values(), color=["#9fadcd"])
+        if pd.isna(hazard) or not population_categories:
+            continue
 
-    # ax.set_ylabel("Category")
-    ax.set_xlabel("Number of occurrences")
-    # ax.set_title("City Population Category Counts")
+        for category in population_categories:
+            population_hazards[category][hazard] += 1
+
+    hazard_matrix = pd.DataFrame.from_dict(population_hazards, orient="index")[
+        hazard_order
+    ]
+
+    left = pd.Series(0, index=hazard_matrix.index)
+    for hazard in hazard_order:
+        values = hazard_matrix[hazard]
+        ax.barh(
+            hazard_matrix.index,
+            values,
+            left=left,
+            color=color_map[hazard],
+            alpha=0.8,
+        )
+        left += values
+
+    ax.set_xlabel("Number of Publication", fontsize=font_size)
+    ax.tick_params(axis="both", labelsize=font_size)
+    ax.grid(axis="x", alpha=0.3, linestyle="--")
 
 
 if __name__ == "__main__":

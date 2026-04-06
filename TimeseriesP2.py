@@ -1,28 +1,59 @@
-# Generated from: TimeseriesP2.ipynb
-# Converted at: 2026-04-06T15:29:41.137Z
-# Next step (optional): refactor into modules & generate tests with RunCell
-# Quick start: pip install runcell
-
-import pandas as pd
 import matplotlib.pyplot as plt
+import pandas as pd
+
+from HazContiStBar import determine_category
 
 
 def plot_publications_over_time(ax):
-    df = pd.read_csv("Timeseries.csv")
-    years = df.iloc[:, 0]  # Get the first column
-    years = df["Year"]  # Replace 'Year' with the actual column name
-    year_counts = years.value_counts().sort_index()
+    font_size = plt.rcParams["font.size"] + 2
+    df = pd.read_csv("export.csv")
+    df["Year"] = pd.to_numeric(df["Year"], errors="coerce")
+    df = df.dropna(subset=["Year"])
+    df["Year"] = df["Year"].astype(int)
+    df["Natural Hazard Category"] = df["Natural Hazards"].apply(determine_category)
 
-    ax.bar(
-        year_counts.index.astype(str), year_counts.values, color="#9fadcd"
-    )  # Convert years to strings for x-axis labels
-    # plt.xlabel('Year')
-    # ax.set_ylabel('Number of Publications')
-    # plt.title('Histogram of Years')
-    # Rotate x labels for better readability
-    plt.setp(ax.get_xticklabels(), rotation=90)
-    # plt.title('Histogram of Years')
-    # ax.set_title('Number of publications per year')
+    all_years = pd.Index(range(df["Year"].min(), df["Year"].max() + 1), name="Year")
+    hazard_order = ["flood", "drought", "both"]
+    color_map = {"flood": "#94a4c7", "drought": "#cad2e3", "both": "#76839f"}
+
+    counts = (
+        df.dropna(subset=["Natural Hazard Category"])
+        .groupby(["Year", "Natural Hazard Category"])
+        .size()
+        .unstack(fill_value=0)
+        .reindex(index=all_years, fill_value=0)
+        .reindex(columns=hazard_order, fill_value=0)
+    )
+
+    bottom = pd.Series(0, index=counts.index)
+    for hazard in hazard_order:
+        values = counts[hazard]
+        ax.bar(
+            counts.index,
+            values,
+            bottom=bottom,
+            color=color_map[hazard],
+            width=0.8,
+        )
+        bottom += values
+
+    if 2024 in bottom.index:
+        ax.text(
+            2024,
+            bottom.loc[2024] + 1,
+            "*",
+            ha="center",
+            va="bottom",
+            fontsize=font_size,
+        )
+
+    tick_years = [year for year in counts.index if year % 10 == 0]
+    ax.set_xticks(tick_years)
+    ax.set_xticklabels(
+        [str(year) for year in tick_years], rotation=0, fontsize=font_size
+    )
+    ax.set_xlabel("Year", fontsize=font_size)
+    ax.tick_params(axis="y", labelsize=font_size)
 
 
 if __name__ == "__main__":

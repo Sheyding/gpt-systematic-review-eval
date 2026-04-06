@@ -10,8 +10,8 @@ import re
 import numpy as np
 from collections import defaultdict
 
-pd.set_option('display.min_rows', 100)
-pd.set_option('display.max_rows', 100)
+pd.set_option("display.min_rows", 100)
+pd.set_option("display.max_rows", 100)
 
 
 def clean_and_split_line(line):
@@ -20,15 +20,22 @@ def clean_and_split_line(line):
     then split by commas and clean.
     """
     CONTINENTS = {
-        "Africa", "Asia", "Europe", "North America", "South America", "Oceania", "Antarctica",
-        "Central America", "Middle East"
+        "Africa",
+        "Asia",
+        "Europe",
+        "North America",
+        "South America",
+        "Oceania",
+        "Antarctica",
+        "Central America",
+        "Middle East",
     }
-    
+
     # Remove all parentheses and their content
     line_no_parens = re.sub(r"\(.*?\)", "", line)
 
     # Now split by commas and clean each name
-    items = [item.strip() for item in re.split('[,;]', line_no_parens)]
+    items = [item.strip() for item in re.split("[,;]", line_no_parens)]
 
     # drop continents that the LLM put in there
     return [name for name in items if name and name not in CONTINENTS]
@@ -40,7 +47,7 @@ def determine_geo_stuff(cc, value, to):
 
     for country in country_names:
         continent = cc.convert(names=country, to=to)
-        if continent != 'not found':
+        if continent != "not found":
             results.append(continent)
 
     # remove duplicates
@@ -48,7 +55,7 @@ def determine_geo_stuff(cc, value, to):
     if len(results) == 0:
         return None
 
-    return ','.join(results)
+    return ",".join(results)
 
 
 def determine_category(text):
@@ -77,23 +84,31 @@ def determine_category(text):
                 matched_categories.append(category)
                 break  # Found a match for this category, move to the next category
 
-    if len(matched_categories) == 0: return None
-    if len(matched_categories) == 1: return matched_categories[0]
-    if len(matched_categories) == 2: return "both"
+    if len(matched_categories) == 0:
+        return None
+    if len(matched_categories) == 1:
+        return matched_categories[0]
+    if len(matched_categories) == 2:
+        return "both"
     raise Exception("wtf?")
     # Return a comma-separated list or None if no matches
-    return ','.join(matched_categories) if matched_categories else None
+    return ",".join(matched_categories) if matched_categories else None
+
 
 def get_data():
     print("## reading data")
-    df = pd.read_csv('export.csv')
+    df = pd.read_csv("export.csv")
     print("## doing the math")
     cc = coco.CountryConverter()
-    df['ISO3 country'] = df['Geographic Locations'].apply(lambda value: determine_geo_stuff(cc, value, 'ISO3'))
-    df['Continents'] = df['Geographic Locations'].apply(lambda value: determine_geo_stuff(cc, value, 'continent_7'))
-    df['Natural Hazard Category'] = df['Natural Hazards'].apply(determine_category)
+    df["ISO3 country"] = df["Geographic Locations"].apply(
+        lambda value: determine_geo_stuff(cc, value, "ISO3")
+    )
+    df["Continents"] = df["Geographic Locations"].apply(
+        lambda value: determine_geo_stuff(cc, value, "continent_7")
+    )
+    df["Natural Hazard Category"] = df["Natural Hazards"].apply(determine_category)
     return df
-    
+
 
 def plot_natural_hazards_by_continent():
     """
@@ -108,15 +123,15 @@ def plot_natural_hazards_by_continent():
 
     # Process each row
     for idx, row in df.iterrows():
-        continents_str = row['Continents']
-        hazards = row['Natural Hazard Category']
+        continents_str = row["Continents"]
+        hazards = row["Natural Hazard Category"]
 
         # Skip rows with missing data
         if pd.isna(continents_str) or pd.isna(hazards):
             continue
 
         # Split continents by comma and clean
-        continents = [cont.strip() for cont in str(continents_str).split(',')]
+        continents = [cont.strip() for cont in str(continents_str).split(",")]
 
         # Count this hazard for each continent
         for continent in continents:
@@ -146,32 +161,45 @@ def plot_natural_hazards_by_continent():
         ax = axes[i]
 
         # Get hazard counts for this continent, sorted by count
-        hazard_counts = dict(sorted(hazards_dict.items(), key=lambda x: x[1], reverse=True))
+        hazard_counts = dict(
+            sorted(hazards_dict.items(), key=lambda x: x[1], reverse=True)
+        )
 
         # Create horizontal bar plot
         y_pos = range(len(hazard_counts))
-        bars = ax.barh(y_pos, list(hazard_counts.values()),
-                       color='#45ad98', edgecolor='navy', alpha=0.7)
+        bars = ax.barh(
+            y_pos,
+            list(hazard_counts.values()),
+            color="#45ad98",
+            edgecolor="navy",
+            alpha=0.7,
+        )
 
         # Customize subplot
-        ax.set_title(f'{continent}', fontsize=14)
-        ax.set_xlabel('Number of Publication', fontsize=10)
+        ax.set_title(f"{continent}", fontsize=14)
+        ax.set_xlabel("Number of Publication", fontsize=10)
         ax.set_yticks(y_pos)
         ax.set_yticklabels(list(hazard_counts.keys()))
-        ax.grid(axis='x', alpha=0.3, linestyle='--')
+        ax.grid(axis="x", alpha=0.3, linestyle="--")
 
         # Add value labels
         for bar, value in zip(bars, hazard_counts.values()):
-            ax.text(bar.get_width() + 0.1, bar.get_y() + bar.get_height() / 2,
-                    str(value), ha='left', va='center', fontsize=9)
+            ax.text(
+                bar.get_width() + 0.1,
+                bar.get_y() + bar.get_height() / 2,
+                str(value),
+                ha="left",
+                va="center",
+                fontsize=9,
+            )
 
     # Hide unused subplots
     for i in range(num_continents, len(axes)):
         axes[i].set_visible(False)
 
-    plt.suptitle('Natural Hazards Distribution by Continent', fontsize=16)
+    plt.suptitle("Natural Hazards Distribution by Continent", fontsize=16)
     plt.tight_layout()
-    plt.savefig("HvsC1.svg", bbox_inches='tight')
+    plt.savefig("HvsC1.svg", bbox_inches="tight")
     plt.show()
 
     # Print summary
@@ -179,7 +207,9 @@ def plot_natural_hazards_by_continent():
     for continent, hazards_dict in sorted(continent_hazards.items()):
         total_rows = sum(hazards_dict.values())
         most_common = max(hazards_dict.items(), key=lambda x: x[1])
-        print(f"{continent}: {total_rows} total rows, most common hazard: '{most_common[0]}' ({most_common[1]} rows)")
+        print(
+            f"{continent}: {total_rows} total rows, most common hazard: '{most_common[0]}' ({most_common[1]} rows)"
+        )
 
 
 def plot_natural_hazards_by_continent_stacked(ax):
@@ -187,7 +217,8 @@ def plot_natural_hazards_by_continent_stacked(ax):
     Create a horizontal stacked bar plot showing natural hazards distribution by continent.
     Each bar represents one continent with hazard categories as stacked segments.
     """
-    #df: pd.DataFrame)
+    font_size = plt.rcParams["font.size"] + 2
+    # df: pd.DataFrame)
     # Dictionary to store hazard counts per continent
     continent_hazards = defaultdict(lambda: defaultdict(int))
 
@@ -195,15 +226,15 @@ def plot_natural_hazards_by_continent_stacked(ax):
 
     # Process each row
     for idx, row in df.iterrows():
-        continents_str = row['Continents']
-        hazards = row['Natural Hazard Category']
+        continents_str = row["Continents"]
+        hazards = row["Natural Hazard Category"]
 
         # Skip rows with missing data
         if pd.isna(continents_str) or pd.isna(hazards):
             continue
 
         # Split continents by comma and clean
-        continents = [cont.strip() for cont in str(continents_str).split(',')]
+        continents = [cont.strip() for cont in str(continents_str).split(",")]
 
         # Count this hazard for each continent
         for continent in continents:
@@ -221,9 +252,14 @@ def plot_natural_hazards_by_continent_stacked(ax):
     all_hazards = sorted(list(all_hazards))
 
     # Sort continents by total count (descending)
-    continent_totals = [(cont, sum(hazards_dict.values()))
-                        for cont, hazards_dict in continent_hazards.items()]
-    continents = [cont for cont, total in sorted(continent_totals, key=lambda x: x[1], reverse=False)]
+    continent_totals = [
+        (cont, sum(hazards_dict.values()))
+        for cont, hazards_dict in continent_hazards.items()
+    ]
+    continents = [
+        cont
+        for cont, total in sorted(continent_totals, key=lambda x: x[1], reverse=False)
+    ]
 
     # Create matrix for stacked bar chart
     hazard_matrix = np.zeros((len(continents), len(all_hazards)))
@@ -233,45 +269,55 @@ def plot_natural_hazards_by_continent_stacked(ax):
             hazard_matrix[i, j] = continent_hazards[continent][hazard]
 
     # Define custom colors
-    color_map = {
-        'flood': '#94a4c7',
-        'drought': '#cad2e3',
-        'both': '#76839f'
-    }
-    colors = [color_map.get(hazard, '#808080') for hazard in all_hazards]  # gray for unknown categories
-
-    
+    color_map = {"flood": "#94a4c7", "drought": "#cad2e3", "both": "#76839f"}
+    colors = [
+        color_map.get(hazard, "#808080") for hazard in all_hazards
+    ]  # gray for unknown categories
 
     # Create stacked horizontal bars
     left = np.zeros(len(continents))
     bars = []
 
     for j, hazard in enumerate(all_hazards):
-        bars.append(ax.barh(continents, hazard_matrix[:, j], left=left,
-                            color=colors[j], label=hazard, alpha=0.8))
+        bars.append(
+            ax.barh(
+                continents,
+                hazard_matrix[:, j],
+                left=left,
+                color=colors[j],
+                label=hazard,
+                alpha=0.8,
+            )
+        )
         left += hazard_matrix[:, j]
 
     # Customize the plot
-    #ax.set_title('Natural Hazards Distribution by Continent')
-    ax.set_xlabel('Number of Publication')
-    #ax.set_ylabel('Continent')
-    ax.grid(axis='x', alpha=0.3, linestyle='--')
+    # ax.set_title('Natural Hazards Distribution by Continent')
+    ax.set_xlabel("Number of Publication", fontsize=font_size)
+    # ax.set_ylabel('Continent')
+    ax.tick_params(axis="both", labelsize=font_size)
+    ax.grid(axis="x", alpha=0.3, linestyle="--")
 
-    # Add legend
-    ax.legend(loc='lower right', bbox_to_anchor=(0.98, 0.02))
-
-    # Add total counts on the end of bars
-    for i, continent in enumerate(continents):
-        total = hazard_matrix[i, :].sum()
-        ax.text(total + 0.5, i, f'{int(total)}',
-                va='center', ha='left')
+    # Place the legend outside the plot on the lower-right side in a vertical stack.
+    handles, labels = ax.get_legend_handles_labels()
+    ax.legend(
+        handles,
+        [label.title() for label in labels],
+        loc="lower left",
+        bbox_to_anchor=(1.02, 0.0),
+        ncol=1,
+        borderaxespad=0,
+        fontsize=font_size,
+    )
 
     # Print summary
     print(f"\nSummary by Continent (sorted by total count):")
     for continent in continents:
         total_rows = sum(continent_hazards[continent].values())
         most_common = max(continent_hazards[continent].items(), key=lambda x: x[1])
-        print(f"{continent}: {total_rows} total rows, most common hazard: '{most_common[0]}' ({most_common[1]} rows)")
+        print(
+            f"{continent}: {total_rows} total rows, most common hazard: '{most_common[0]}' ({most_common[1]} rows)"
+        )
 
 
 if __name__ == "__main__":
@@ -286,12 +332,12 @@ if __name__ == "__main__":
 
     # Create the plot
     fig, ax = plt.subplots(figsize=(12, 8))
-    
-    #plot_natural_hazards_by_continent()
+
+    # plot_natural_hazards_by_continent()
     plot_natural_hazards_by_continent_stacked(ax)
 
     plt.tight_layout()
-    plt.savefig("HvsC2.svg", bbox_inches='tight')
+    plt.savefig("HvsC2.svg", bbox_inches="tight")
     plt.show()
-    
+
     print("## done")
