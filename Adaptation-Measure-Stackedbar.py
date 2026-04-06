@@ -117,6 +117,7 @@ def plot_adaptation_measures_stackedbar(
     show_table=False,
     title=None,
 ):
+    font_size = plt.rcParams["font.size"] + 2
     wide = measures_counts_table(
         csv_path=csv_path,
         year_col=year_col,
@@ -139,34 +140,27 @@ def plot_adaptation_measures_stackedbar(
     )
 
     years_sorted = list(wide.index)
-    if title:
-        ax.set_title(title)
     ax.set_xlabel("")
-    ax.set_ylabel("Number of mentions")
-    ax.legend(title="Type", loc="upper left")
+    ax.set_ylabel("Number of mentions", fontsize=font_size)
+    legend = ax.legend(title="Measure Sub-codes", loc="upper left", fontsize=font_size)
+    legend.get_title().set_fontsize(font_size)
     ax.grid(axis="y", linestyle="--", alpha=0.3)
+    ax.tick_params(axis="both", labelsize=font_size)
 
     ax.set_ylim(bottom=0)
     ax.set_xlim(-0.5, len(years_sorted) - 0.5)
     ax.set_xticks(range(len(years_sorted)))
-    ax.set_xticklabels(years_sorted, rotation=45)
+    ax.set_xticklabels(years_sorted, rotation=45, fontsize=font_size)
 
     return ax
 
 
 if __name__ == "__main__":
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6), sharey=False)
+    fig, ax = plt.subplots(figsize=(8, 6))
     plot_adaptation_measures_stackedbar(
-        ax1,
-        unique_per_row=True,
-        show_table=True,
-        title="Type counted once per publication",
-    )
-    plot_adaptation_measures_stackedbar(
-        ax2,
+        ax,
         unique_per_row=False,
         show_table=True,
-        title="Every type occurrence counted",
     )
     plt.tight_layout()
     plt.savefig("adp_measure_stacked_bar_both.svg", bbox_inches="tight")
