@@ -128,6 +128,7 @@ def plot_challenges_stackedbar(
     show_table=False,
     title=None,
 ):
+    font_size = plt.rcParams["font.size"] + 2
     wide = challenges_counts_table(
         csv_path=csv_path,
         year_col=year_col,
@@ -150,57 +151,37 @@ def plot_challenges_stackedbar(
     )
 
     years_sorted = list(wide.index)
-    if title:
-        ax.set_title(title)
     ax.set_xlabel("")
-    ax.set_ylabel("Number of mentions")
-    ax.legend(title="Type", loc="upper left")
+    ax.set_ylabel("Number of mentions", fontsize=font_size)
+    legend = ax.legend(
+        title="Challenges Sub-codes", loc="upper left", fontsize=font_size
+    )
+    legend.get_title().set_fontsize(font_size)
     ax.grid(axis="y", linestyle="--", alpha=0.3)
+    ax.tick_params(axis="both", labelsize=font_size)
     ax.set_ylim(bottom=0)
     ax.set_xlim(-0.5, len(years_sorted) - 0.5)
     ax.set_xticks(range(len(years_sorted)))
-    ax.set_xticklabels(years_sorted, rotation=45)
+    ax.set_xticklabels(years_sorted, rotation=45, fontsize=font_size)
+
+    if 2024 in wide.index:
+        x_pos = years_sorted.index(2024)
+        total_2024 = wide.loc[2024].sum()
+        ax.text(
+            x_pos, total_2024 + 5, "*", ha="center", va="bottom", fontsize=font_size
+        )
 
     return ax
 
 
 if __name__ == "__main__":
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6), sharey=False)
+    fig, ax = plt.subplots(figsize=(8, 6))
     plot_challenges_stackedbar(
-        ax1,
-        unique_per_row=True,
-        show_table=True,
-        title="Type counted once per publication",
-    )
-    plot_challenges_stackedbar(
-        ax2,
+        ax,
         unique_per_row=False,
         show_table=True,
-        title="Every type occurrence counted",
     )
     plt.tight_layout()
     plt.savefig("Challenges Stacked Bar Plot Both.svg", bbox_inches="tight")
-
-    fig_unique, ax_unique = plt.subplots(figsize=(12, 6))
-    plot_challenges_stackedbar(
-        ax_unique,
-        unique_per_row=True,
-        show_table=False,
-        title="Type counted once per publication",
-    )
-    fig_unique.tight_layout()
-    fig_unique.savefig("Challenges Stacked Bar Plot Unique.svg", bbox_inches="tight")
-
-    fig_all, ax_all = plt.subplots(figsize=(12, 6))
-    plot_challenges_stackedbar(
-        ax_all,
-        unique_per_row=False,
-        show_table=False,
-        title="Every type occurrence counted",
-    )
-    fig_all.tight_layout()
-    fig_all.savefig(
-        "Challenges Stacked Bar Plot All Occurrences.svg", bbox_inches="tight"
-    )
 
     plt.show()

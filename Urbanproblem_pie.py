@@ -6,10 +6,17 @@ import pandas as pd
 from matplotlib.patches import Patch
 
 # Define problem categories
-ALL_CATEGORIES = ['social', 'economic', 'infrastructural', 'institutional', 'environmental']
+ALL_CATEGORIES = [
+    "social",
+    "economic",
+    "infrastructural",
+    "institutional",
+    "environmental",
+]
+
 
 def get_urban_problem_colors():
-    cmap = plt.get_cmap("viridis")
+    cmap = plt.get_cmap("managua")
     if len(ALL_CATEGORIES) > 1:
         return [cmap(i / (len(ALL_CATEGORIES) - 1)) for i in range(len(ALL_CATEGORIES))]
     return [cmap(0.5)]
@@ -24,15 +31,16 @@ def get_urban_problem_legend_handles():
 
 
 def plot_urban_problems_pies(
-        axes,
-        show_legend=True,
-        csv_path='export.csv',
+    axes,
+    show_legend=True,
+    csv_path="export.csv",
 ):
+    font_size = plt.rcParams["font.size"] + 2
     df = pd.read_csv(csv_path)
     continent_counts = {}
     for i, row in df.iterrows():
         try:
-            problems = json.loads(row['Urban Problems'])  # Parse JSON string
+            problems = json.loads(row["Urban Problems"])  # Parse JSON string
         except (json.JSONDecodeError, TypeError):
             print("skipping row", i)
             continue  # Skip if invalid JSON
@@ -43,8 +51,8 @@ def plot_urban_problems_pies(
             all_types.update(item["type"])
 
         # Split continents by comma and clean
-        continents_str = row['Continents']
-        continents = [cont.strip() for cont in str(continents_str).split(',')]
+        continents_str = row["Continents"]
+        continents = [cont.strip() for cont in str(continents_str).split(",")]
 
         # Count this hazard for each continent
         for continent in continents:
@@ -74,28 +82,39 @@ def plot_urban_problems_pies(
     for ax, continent in zip(flat_axes, continent_names):
         values = count_df[continent].tolist()
         ax.pie(values, colors=colors, labels=None, autopct=None)
-        ax.set_title(continent, y=1.05)
+        ax.text(
+            0.5,
+            1.08,
+            continent,
+            transform=ax.transAxes,
+            ha="center",
+            va="bottom",
+            fontsize=font_size,
+        )
         ax.set_axis_off()
-    for ax in flat_axes[len(continent_names):]:
+    for ax in flat_axes[len(continent_names) :]:
         ax.set_axis_off()
 
     if show_legend:
         legend_handles = get_urban_problem_legend_handles()
         fig.legend(
             handles=legend_handles,
-            title='Problem Type',
-            loc='center right',
-            bbox_to_anchor=(0.98, 0.5),
+            title="Urban Problem Sub-code",
+            loc="lower center",
+            bbox_to_anchor=(0.5, 0.02),
+            ncol=len(legend_handles),
+            fontsize=font_size,
+            title_fontsize=font_size,
         )
 
     return fig, axes
 
 
 def main():
-    fig, axes = plt.subplots(2, 3, figsize=(12, 8))
+    fig, axes = plt.subplots(3, 2, figsize=(10, 12))
     plot_urban_problems_pies(axes=axes)
     print("Plotted urban problems by continent.")
-    plt.savefig("urban-problem-stacked-bar.svg", bbox_inches='tight')
+    plt.savefig("urban-problem-stacked-bar.svg", bbox_inches="tight")
     plt.show()
 
 

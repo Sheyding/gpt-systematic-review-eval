@@ -152,6 +152,13 @@ def plot_adaptation_measures_stackedbar(
     ax.set_xticks(range(len(years_sorted)))
     ax.set_xticklabels(years_sorted, rotation=45, fontsize=font_size)
 
+    if 2024 in wide.index:
+        x_pos = years_sorted.index(2024)
+        total_2024 = wide.loc[2024].sum()
+        ax.text(
+            x_pos, total_2024 + 5, "*", ha="center", va="bottom", fontsize=font_size
+        )
+
     return ax
 
 
