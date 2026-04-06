@@ -176,28 +176,6 @@ annotations = pd.DataFrame(
 # Plot the heatmap
 # -----------------------------
 
-# PLOT raw counts
-plt.figure(figsize=(10, 6))
-ax = sns.heatmap(
-    heatmap_data, annot=True, fmt="d", cmap=custom_cmap, cbar_kws={"label": "Count"}
-)
-plt.title("Adaptation Measures vs. Adaptation Challenge")
-plt.xlabel("Adaptation Challenge Type")
-plt.ylabel("Adaptation Measures Type")
-
-# Create axis labels without totals
-x_labels = list(heatmap_data.columns)
-y_labels = list(heatmap_data.index)
-
-# Make y-axis labels horizontal
-# ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
-ax.set_xticklabels(x_labels, rotation=45, ha="right")
-ax.set_yticklabels(y_labels, rotation=0)
-
-plt.tight_layout()
-plt.savefig("MaeasvsChall Heat map_count.svg", bbox_inches="tight")
-plt.show()
-
 # PLOT association strength
 plt.figure(figsize=(10, 6))
 
@@ -223,11 +201,10 @@ ax = sns.heatmap(
     linewidths=0.5,
     linecolor="white",
     mask=assoc_plot_df.isna(),
-    cbar_kws={"label": "Observed / expected", "shrink": 0.9},
+    cbar_kws={"shrink": 0.9},
 )
-plt.title("Association Strength (centered at 1.0)")
-plt.xlabel("Adaptation Challenge Type")
-plt.ylabel("Adaptation Measures Type")
+plt.xlabel("Challenge Sub-codes")
+plt.ylabel("Measure Sub-codes")
 
 # Create axis labels without totals
 x_labels = list(heatmap_data.columns)
