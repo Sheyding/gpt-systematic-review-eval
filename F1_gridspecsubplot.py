@@ -3,24 +3,21 @@
 # Next step (optional): refactor into modules & generate tests with RunCell
 # Quick start: pip install runcell
 
-# 
+#
 # # Combine two subplots using subplots and GridSpec
-# 
+#
 # Sometimes we want to combine two subplots in an Axes layout created with
 # `~.Figure.subplots`.  We can get the `~.gridspec.GridSpec` from the Axes
 # and then remove the covered Axes and fill the gap with a new bigger Axes.
 # Here we create a layout with the bottom two Axes in the last column combined.
-# 
+#
 # To start with this layout (rather than removing the overlapping Axes) use
 # `~.pyplot.subplot_mosaic`.
-# 
+#
 # See also `arranging_axes`.
-# 
+#
 
 
-!pip install nbimporter
-
-import nbimporter
 from TimeseriesP2 import plot_publications_over_time
 from PopulationP2 import plot_case_study_city_populations
 from HazContiStBar import plot_natural_hazards_by_continent_stacked
@@ -29,20 +26,13 @@ import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 import cartopy.crs as ccrs
 
-#plt.rcParams['axes.titlesize'] = 8
-plt.rcParams.update({
-    'axes.titlesize': 12,
-    'font.size': 10
-})
+# plt.rcParams['axes.titlesize'] = 8
+plt.rcParams.update({"axes.titlesize": 12, "font.size": 10})
 
 fig = plt.figure(figsize=(16, 10))
 
 # Create a GridSpec with 2 rows and 3 columns
-gs = gridspec.GridSpec(
-    2, 3,
-    height_ratios=[1, 2],
-    width_ratios=[1, 1, 2]
-)
+gs = gridspec.GridSpec(2, 3, height_ratios=[1, 2], width_ratios=[1, 1, 2])
 
 # First row
 ax1 = fig.add_subplot(gs[0, 0])  # First 25%
@@ -58,5 +48,5 @@ plot_natural_hazards_by_continent_stacked(ax3)
 plot_publications_per_country_map(ax4)
 
 plt.tight_layout()
-plt.savefig("Introduction Fig.svg", bbox_inches='tight')
+plt.savefig("Introduction Fig.svg", bbox_inches="tight")
 plt.show()
