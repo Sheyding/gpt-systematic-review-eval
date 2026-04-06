@@ -15,6 +15,7 @@ import cartopy.io.shapereader as shpreader
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 from matplotlib.colors import LogNorm
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.ticker import FuncFormatter
 
 
 def plot_publications_per_country_map(ax):
@@ -41,9 +42,8 @@ def plot_publications_per_country_map(ax):
     # merged['log_count'] = np.log10(merged['count'].replace(0, np.nan))
 
     # set vmin/vmax to your data range (must be > 0 for LogNorm)
-    norm = LogNorm(
-        vmin=merged[merged["count"] > 0]["count"].min(), vmax=merged["count"].max()
-    )
+    positive_counts = merged.loc[merged["count"] > 0, "count"]
+    norm = LogNorm(vmin=min(0.5, positive_counts.min()), vmax=merged["count"].max())
 
     # linear colormap from white to target color
     cmap = LinearSegmentedColormap.from_list(
@@ -63,6 +63,12 @@ def plot_publications_per_country_map(ax):
         norm=norm,
         missing_kwds={"color": "#eeeeee", "edgecolor": "none", "label": "No data"},
     )
+
+    cbar_ax = ax.get_figure().axes[-1]
+    tick_positions = [1, 2, 5, 10, 20, 40, 80, 125]
+    tick_labels = ["1", "2", "5", "10", "20", "40", "80", "125"]
+    cbar_ax.set_yticks(tick_positions)
+    cbar_ax.set_yticklabels(tick_labels)
 
     # failed attempt to remove the scientific notation on the color bar
     # cbar = fig.colorbar(mesh, ax=ax)

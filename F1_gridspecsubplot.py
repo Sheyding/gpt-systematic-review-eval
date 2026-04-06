@@ -47,6 +47,12 @@ plot_case_study_city_populations(ax2)
 plot_natural_hazards_by_continent_stacked(ax3)
 plot_publications_per_country_map(ax4)
 
+label_style = {"fontsize": 14, "fontweight": "bold", "ha": "left", "va": "top"}
+ax1.text(-0.18, 1.02, "(a)", transform=ax1.transAxes, **label_style)
+ax2.text(-0.18, 1.02, "(b)", transform=ax2.transAxes, **label_style)
+ax3.text(-0.18, 1.02, "(c)", transform=ax3.transAxes, **label_style)
+ax4.text(-0.02, 1.02, "(d)", transform=ax4.transAxes, **label_style)
+
 plt.tight_layout()
 plt.savefig("Introduction Fig.svg", bbox_inches="tight")
 plt.show()
