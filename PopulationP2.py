@@ -62,12 +62,14 @@ def plot_case_study_city_populations(ax):
             left=left,
             color=color_map[hazard],
             alpha=0.8,
+            label=hazard.title(),
         )
         left += values
 
-    ax.set_xlabel("Number of Publication", fontsize=font_size)
+    ax.set_xlabel("Number of Publications", fontsize=font_size)
     ax.tick_params(axis="both", labelsize=font_size)
     ax.grid(axis="x", alpha=0.3, linestyle="--")
+    ax.legend(loc="upper right", fontsize=font_size)
 
 
 if __name__ == "__main__":

@@ -152,9 +152,14 @@ def plot_challenges_stackedbar(
 
     years_sorted = list(wide.index)
     ax.set_xlabel("")
-    ax.set_ylabel("Number of mentions", fontsize=font_size)
+    ax.set_ylabel("Number of Mentions", fontsize=font_size)
+    handles, labels = ax.get_legend_handles_labels()
     legend = ax.legend(
-        title="Challenges Sub-codes", loc="upper left", fontsize=font_size
+        handles,
+        [label.capitalize() for label in labels],
+        title="CCA Challenge Sub-codes",
+        loc="upper left",
+        fontsize=font_size,
     )
     legend.get_title().set_fontsize(font_size)
     ax.grid(axis="y", linestyle="--", alpha=0.3)

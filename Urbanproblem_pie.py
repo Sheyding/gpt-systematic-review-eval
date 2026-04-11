@@ -89,7 +89,7 @@ def plot_urban_problems_pies(
             transform=ax.transAxes,
             ha="center",
             va="bottom",
-            fontsize=font_size,
+            fontsize=font_size + 2,
         )
         ax.set_axis_off()
     for ax in flat_axes[len(continent_names) :]:
@@ -97,14 +97,15 @@ def plot_urban_problems_pies(
 
     if show_legend:
         legend_handles = get_urban_problem_legend_handles()
+        legend_font_size = font_size + 2
         fig.legend(
             handles=legend_handles,
-            title="Urban Problem Sub-code",
+            title="Urban Problem Sub-codes",
             loc="lower center",
             bbox_to_anchor=(0.5, 0.02),
-            ncol=len(legend_handles),
-            fontsize=font_size,
-            title_fontsize=font_size,
+            ncol=1,
+            fontsize=legend_font_size,
+            title_fontsize=legend_font_size,
         )
 
     return fig, axes

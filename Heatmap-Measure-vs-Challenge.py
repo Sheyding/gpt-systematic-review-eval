@@ -180,17 +180,8 @@ annotations = pd.DataFrame(
 plt.figure(figsize=(10, 6))
 
 assoc_plot_df = assoc_strength_df.replace([np.inf, -np.inf], np.nan)
-valid_vals = assoc_plot_df.to_numpy()[np.isfinite(assoc_plot_df.to_numpy())]
-if valid_vals.size:
-    raw_vmin = float(valid_vals.min())
-    raw_vmax = float(valid_vals.max())
-    max_dev = max(abs(1.0 - raw_vmin), abs(raw_vmax - 1.0))
-    vmin = max(0.0, 1.0 - max_dev)
-    vmax = 1.0 + max_dev
-else:
-    vmin, vmax = 0.5, 1.5
-
-assoc_norm = colors.TwoSlopeNorm(vmin=vmin, vcenter=1.0, vmax=vmax)
+assoc_plot_df = assoc_plot_df.clip(lower=0.1, upper=10)
+assoc_norm = colors.LogNorm(vmin=0.1, vmax=10)
 
 ax = sns.heatmap(
     assoc_plot_df,
@@ -201,14 +192,21 @@ ax = sns.heatmap(
     linewidths=0.5,
     linecolor="white",
     mask=assoc_plot_df.isna(),
-    cbar_kws={"shrink": 0.9},
+    cbar_kws={"shrink": 0.9, "ticks": [0.1, 0.2, 0.5, 1, 2, 5, 10]},
 )
-plt.xlabel("Challenge Sub-codes")
-plt.ylabel("Measure Sub-codes")
+plt.xlabel("CCA Challenge Sub-codes")
+plt.ylabel("CCA Measure Sub-codes")
 
-# Create axis labels without totals
-x_labels = list(heatmap_data.columns)
-y_labels = list(heatmap_data.index)
+# Create axis labels with totals
+x_totals = heatmap_data.sum(axis=0)
+y_totals = heatmap_data.sum(axis=1)
+x_labels = [
+    f"{label.capitalize()}\n(n={int(x_totals[label])})"
+    for label in heatmap_data.columns
+]
+y_labels = [
+    f"{label.capitalize()}\n(n={int(y_totals[label])})" for label in heatmap_data.index
+]
 
 # Make y-axis labels horizontal
 # ax.set_yticklabels(ax.get_yticklabels(), rotation=0)

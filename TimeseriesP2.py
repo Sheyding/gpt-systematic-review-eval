@@ -34,6 +34,7 @@ def plot_publications_over_time(ax):
             bottom=bottom,
             color=color_map[hazard],
             width=0.8,
+            label=hazard.title(),
         )
         bottom += values
 
@@ -54,6 +55,7 @@ def plot_publications_over_time(ax):
     )
     ax.set_xlabel("Year", fontsize=font_size)
     ax.tick_params(axis="y", labelsize=font_size)
+    ax.legend(loc="upper left", fontsize=font_size)
 
 
 if __name__ == "__main__":

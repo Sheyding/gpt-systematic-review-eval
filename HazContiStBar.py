@@ -249,7 +249,12 @@ def plot_natural_hazards_by_continent_stacked(ax):
     all_hazards = set()
     for hazards_dict in continent_hazards.values():
         all_hazards.update(hazards_dict.keys())
-    all_hazards = sorted(list(all_hazards))
+    preferred_hazard_order = ["flood", "drought", "both"]
+    all_hazards = [
+        hazard for hazard in preferred_hazard_order if hazard in all_hazards
+    ] + [
+        hazard for hazard in sorted(all_hazards) if hazard not in preferred_hazard_order
+    ]
 
     # Sort continents by total count (descending)
     continent_totals = [
@@ -259,6 +264,12 @@ def plot_natural_hazards_by_continent_stacked(ax):
     continents = [
         cont
         for cont, total in sorted(continent_totals, key=lambda x: x[1], reverse=False)
+    ]
+    display_continents = [
+        f"  {continent}"
+        if continent in {"South America", "North America"}
+        else continent
+        for continent in continents
     ]
 
     # Create matrix for stacked bar chart
@@ -281,7 +292,7 @@ def plot_natural_hazards_by_continent_stacked(ax):
     for j, hazard in enumerate(all_hazards):
         bars.append(
             ax.barh(
-                continents,
+                display_continents,
                 hazard_matrix[:, j],
                 left=left,
                 color=colors[j],
@@ -293,20 +304,18 @@ def plot_natural_hazards_by_continent_stacked(ax):
 
     # Customize the plot
     # ax.set_title('Natural Hazards Distribution by Continent')
-    ax.set_xlabel("Number of Publication", fontsize=font_size)
+    ax.set_xlabel("Number of Publications", fontsize=font_size)
     # ax.set_ylabel('Continent')
     ax.tick_params(axis="both", labelsize=font_size)
     ax.grid(axis="x", alpha=0.3, linestyle="--")
 
-    # Place the legend outside the plot on the lower-right side in a vertical stack.
+    # Place the legend in the lower-right corner of the plot.
     handles, labels = ax.get_legend_handles_labels()
     ax.legend(
         handles,
         [label.title() for label in labels],
-        loc="lower left",
-        bbox_to_anchor=(1.02, 0.0),
+        loc="lower right",
         ncol=1,
-        borderaxespad=0,
         fontsize=font_size,
     )
 

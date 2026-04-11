@@ -141,8 +141,15 @@ def plot_adaptation_measures_stackedbar(
 
     years_sorted = list(wide.index)
     ax.set_xlabel("")
-    ax.set_ylabel("Number of mentions", fontsize=font_size)
-    legend = ax.legend(title="Measure Sub-codes", loc="upper left", fontsize=font_size)
+    ax.set_ylabel("Number of Mentions", fontsize=font_size)
+    handles, labels = ax.get_legend_handles_labels()
+    legend = ax.legend(
+        handles,
+        [label.capitalize() for label in labels],
+        title="CCA Measure Sub-codes",
+        loc="upper left",
+        fontsize=font_size,
+    )
     legend.get_title().set_fontsize(font_size)
     ax.grid(axis="y", linestyle="--", alpha=0.3)
     ax.tick_params(axis="both", labelsize=font_size)
