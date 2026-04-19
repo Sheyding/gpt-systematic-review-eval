@@ -31,6 +31,7 @@ get_urban_problem_legend_handles = urban_problem_module.get_urban_problem_legend
 def build_figure2_subplot():
     fig = plt.figure(figsize=(18, 12))
     gs = GridSpec(8, 6, figure=fig)
+    legend_font_size = plt.rcParams["font.size"] + 2
 
     pies_gs = gs[0:6, 0:2].subgridspec(3, 2, wspace=0.15, hspace=0.25)
     pie_axes = [
@@ -54,9 +55,11 @@ def build_figure2_subplot():
     legend_ax.axis("off")
     legend_ax.legend(
         handles=get_urban_problem_legend_handles(),
-        title="Urban Problem Sub-code",
+        title="Urban Problem Sub-codes",
         loc="center",
         ncol=2,
+        fontsize=legend_font_size,
+        title_fontsize=legend_font_size,
     )
 
     ax_adaptation = fig.add_subplot(gs[0:4, 2:6])
