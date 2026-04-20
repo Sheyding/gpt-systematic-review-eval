@@ -178,6 +178,9 @@ annotations = pd.DataFrame(
 
 # PLOT association strength
 plt.figure(figsize=(10, 6))
+font_size = plt.rcParams["font.size"] + 2
+axis_label_font_size = font_size - 1
+tick_label_font_size = font_size - 1
 
 assoc_plot_df = assoc_strength_df.replace([np.inf, -np.inf], np.nan)
 assoc_plot_df = assoc_plot_df.clip(lower=0.1, upper=10)
@@ -192,10 +195,11 @@ ax = sns.heatmap(
     linewidths=0.5,
     linecolor="white",
     mask=assoc_plot_df.isna(),
-    cbar_kws={"shrink": 0.9, "ticks": [0.1, 0.2, 0.5, 1, 2, 5, 10]},
+    annot_kws={"fontsize": font_size},
+    cbar_kws={"shrink": 0.9, "ticks": [0.1, 1, 10]},
 )
-plt.xlabel("CCA Challenge Sub-codes")
-plt.ylabel("CCA Measure Sub-codes")
+plt.xlabel("CCA Challenge Sub-codes", fontsize=axis_label_font_size)
+plt.ylabel("CCA Measure Sub-codes", fontsize=axis_label_font_size)
 
 # Create axis labels with totals
 x_totals = heatmap_data.sum(axis=0)
@@ -210,8 +214,12 @@ y_labels = [
 
 # Make y-axis labels horizontal
 # ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
-ax.set_xticklabels(x_labels, rotation=45, ha="right")
-ax.set_yticklabels(y_labels, rotation=0)
+ax.set_xticklabels(x_labels, rotation=45, ha="right", fontsize=tick_label_font_size)
+ax.set_yticklabels(y_labels, rotation=0, fontsize=tick_label_font_size)
+cbar = ax.collections[0].colorbar
+cbar.set_ticks([0.1, 1, 10])
+cbar.set_ticklabels(["0.1", "1", "10"])
+cbar.ax.tick_params(labelsize=font_size)
 
 plt.tight_layout()
 plt.savefig("MaeasvsChall Heat map_associations.svg", bbox_inches="tight")
