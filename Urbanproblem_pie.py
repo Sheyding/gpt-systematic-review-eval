@@ -100,10 +100,10 @@ def plot_urban_problems_pies(
         legend_font_size = font_size + 2
         fig.legend(
             handles=legend_handles,
-            title="Urban Problem Sub-codes",
+            title="Urban development constraints Sub-codes",
             loc="lower center",
             bbox_to_anchor=(0.5, 0.02),
-            ncol=1,
+            ncol=2,
             fontsize=legend_font_size,
             title_fontsize=legend_font_size,
         )

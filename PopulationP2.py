@@ -7,6 +7,12 @@ from HazContiStBar import determine_category
 
 
 POPULATION_ORDER = ["<1 million", "1–5 million", "5–10 million", ">10 million"]
+POPULATION_DISPLAY_LABELS = {
+    "<1 million": "<1\nmillion",
+    "1–5 million": "1-5\nmillion",
+    "5–10 million": "5-10\nmillion",
+    ">10 million": "≥10\nmillion",
+}
 POPULATION_PATTERNS = {
     "<1 million": r"<1 million|\(<1 million\)",
     "1–5 million": r"1[–-]5 million",
@@ -52,12 +58,15 @@ def plot_case_study_city_populations(ax):
     hazard_matrix = pd.DataFrame.from_dict(population_hazards, orient="index")[
         hazard_order
     ]
+    display_labels = [
+        POPULATION_DISPLAY_LABELS[category] for category in hazard_matrix.index
+    ]
 
     left = pd.Series(0, index=hazard_matrix.index)
     for hazard in hazard_order:
         values = hazard_matrix[hazard]
         ax.barh(
-            hazard_matrix.index,
+            display_labels,
             values,
             left=left,
             color=color_map[hazard],
@@ -67,6 +76,7 @@ def plot_case_study_city_populations(ax):
         left += values
 
     ax.set_xlabel("Number of Publications", fontsize=font_size)
+    ax.set_ylabel("Population of City", fontsize=font_size, labelpad=10)
     ax.tick_params(axis="both", labelsize=font_size)
     ax.grid(axis="x", alpha=0.3, linestyle="--")
     ax.legend(loc="upper right", fontsize=font_size)

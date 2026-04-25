@@ -47,6 +47,17 @@ plot_case_study_city_populations(ax2)
 plot_natural_hazards_by_continent_stacked(ax3)
 plot_publications_per_country_map(ax4)
 
+# Nudge the population subplot 1 pt left in the combined figure.
+ax2_pos = ax2.get_position()
+ax2.set_position(
+    [
+        ax2_pos.x0 - (1 / 72) / fig.get_figwidth(),
+        ax2_pos.y0,
+        ax2_pos.width,
+        ax2_pos.height,
+    ]
+)
+
 label_style = {"fontsize": 14, "fontweight": "bold", "ha": "left", "va": "top"}
 ax1.text(-0.18, 1.02, "(a)", transform=ax1.transAxes, **label_style)
 ax2.text(-0.18, 1.02, "(b)", transform=ax2.transAxes, **label_style)

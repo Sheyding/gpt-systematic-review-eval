@@ -54,6 +54,7 @@ def plot_publications_over_time(ax):
         [str(year) for year in tick_years], rotation=0, fontsize=font_size
     )
     ax.set_xlabel("Year", fontsize=font_size)
+    ax.set_ylabel("Publications", fontsize=font_size)
     ax.tick_params(axis="y", labelsize=font_size)
     ax.legend(loc="upper left", fontsize=font_size)
 
