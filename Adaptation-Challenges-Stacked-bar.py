@@ -157,7 +157,7 @@ def plot_challenges_stackedbar(
     legend = ax.legend(
         handles,
         [label.capitalize() for label in labels],
-        title="CCA Challenge Sub-codes",
+        title="CCA Challenge Categories",
         loc="upper left",
         fontsize=font_size,
     )

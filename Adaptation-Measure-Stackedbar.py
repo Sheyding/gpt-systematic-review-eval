@@ -146,7 +146,7 @@ def plot_adaptation_measures_stackedbar(
     legend = ax.legend(
         handles,
         [label.capitalize() for label in labels],
-        title="CCA Measure Sub-codes",
+        title="CCA Measure Categories",
         loc="upper left",
         fontsize=font_size,
     )

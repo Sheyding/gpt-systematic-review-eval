@@ -55,7 +55,7 @@ def build_figure2_subplot():
     legend_ax.axis("off")
     legend_ax.legend(
         handles=get_urban_problem_legend_handles(),
-        title="Urban development constraints Sub-codes",
+        title="Urban Development Constraint Categories",
         loc="center",
         ncol=2,
         fontsize=legend_font_size,

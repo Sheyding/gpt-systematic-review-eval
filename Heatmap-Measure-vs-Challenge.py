@@ -198,8 +198,8 @@ ax = sns.heatmap(
     annot_kws={"fontsize": font_size},
     cbar_kws={"shrink": 0.9, "ticks": [0.1, 1, 10]},
 )
-plt.xlabel("CCA Challenge Sub-codes", fontsize=axis_label_font_size)
-plt.ylabel("CCA Measure Sub-codes", fontsize=axis_label_font_size)
+plt.xlabel("CCA Challenge Categories", fontsize=axis_label_font_size)
+plt.ylabel("CCA Measure Categories", fontsize=axis_label_font_size)
 
 # Create axis labels with totals
 x_totals = heatmap_data.sum(axis=0)
@@ -219,6 +219,7 @@ ax.set_yticklabels(y_labels, rotation=0, fontsize=tick_label_font_size)
 cbar = ax.collections[0].colorbar
 cbar.set_ticks([0.1, 1, 10])
 cbar.set_ticklabels(["0.1", "1", "10"])
+cbar.set_label("Association Strength", fontsize=font_size)
 cbar.ax.tick_params(labelsize=font_size)
 
 plt.tight_layout()
