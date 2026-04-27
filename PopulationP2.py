@@ -75,8 +75,8 @@ def plot_case_study_city_populations(ax):
         )
         left += values
 
-    ax.set_xlabel("Number of Publications", fontsize=font_size)
-    ax.set_ylabel("Population of City", fontsize=font_size, labelpad=10)
+    ax.set_xlabel("Number of Mentions", fontsize=font_size)
+    ax.set_ylabel("City Population", fontsize=font_size, labelpad=5)
     ax.tick_params(axis="both", labelsize=font_size)
     ax.grid(axis="x", alpha=0.3, linestyle="--")
     ax.legend(loc="upper right", fontsize=font_size)

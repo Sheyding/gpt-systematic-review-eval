@@ -24,6 +24,7 @@ from HazContiStBar import plot_natural_hazards_by_continent_stacked
 from GlobalMapP2 import plot_publications_per_country_map
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
+import matplotlib.transforms as mtransforms
 import cartopy.crs as ccrs
 
 # plt.rcParams['axes.titlesize'] = 8
@@ -59,11 +60,13 @@ ax2.set_position(
 )
 
 label_style = {"fontsize": 14, "fontweight": "bold", "ha": "left", "va": "top"}
-ax1.text(-0.18, 1.02, "(a)", transform=ax1.transAxes, **label_style)
-ax2.text(-0.18, 1.02, "(b)", transform=ax2.transAxes, **label_style)
-ax3.text(-0.18, 1.02, "(c)", transform=ax3.transAxes, **label_style)
+label_offset = mtransforms.ScaledTranslation(-1 / 72, 0, fig.dpi_scale_trans)
+ax1.text(-0.18, 1.02, "(a)", transform=ax1.transAxes + label_offset, **label_style)
+ax2.text(-0.18, 1.02, "(b)", transform=ax2.transAxes + label_offset, **label_style)
+ax3.text(-0.18, 1.02, "(c)", transform=ax3.transAxes + label_offset, **label_style)
 ax4.text(-0.02, 1.02, "(d)", transform=ax4.transAxes, **label_style)
 
 plt.tight_layout()
 plt.savefig("Introduction Fig.svg", bbox_inches="tight")
+plt.savefig("Introduction Fig.png", bbox_inches="tight", dpi=300)
 plt.show()

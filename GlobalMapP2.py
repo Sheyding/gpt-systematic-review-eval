@@ -19,6 +19,7 @@ from matplotlib.ticker import FuncFormatter
 
 
 def plot_publications_per_country_map(ax):
+    font_size = plt.rcParams["font.size"] + 2
     # Use Natural Earth data via Cartopy so the map works without a checked-in shapefile.
     world = gpd.read_file(
         shpreader.natural_earth(
@@ -69,6 +70,7 @@ def plot_publications_per_country_map(ax):
     tick_labels = ["1", "2", "5", "10", "20", "40", "80", "125"]
     cbar_ax.set_yticks(tick_positions)
     cbar_ax.set_yticklabels(tick_labels)
+    cbar_ax.set_ylabel("Number of Mentions", fontsize=font_size)
 
     # failed attempt to remove the scientific notation on the color bar
     # cbar = fig.colorbar(mesh, ax=ax)

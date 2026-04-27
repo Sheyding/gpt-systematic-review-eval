@@ -306,7 +306,8 @@ def plot_natural_hazards_by_continent_stacked(ax):
 
     # Customize the plot
     # ax.set_title('Natural Hazards Distribution by Continent')
-    ax.set_xlabel("Number of Publications", fontsize=font_size)
+    ax.set_xlabel("Number of Mentions", fontsize=font_size)
+    ax.set_ylabel("Continent", fontsize=font_size, labelpad=4)
     ax.tick_params(axis="both", labelsize=font_size)
     ax.grid(axis="x", alpha=0.3, linestyle="--")
 
