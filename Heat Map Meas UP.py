@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
+from matplotlib.ticker import FuncFormatter
 from scipy.stats import chi2_contingency
 
 
@@ -168,7 +169,8 @@ def plot_heatmap(heatmap_data, measure_counts, problem_counts, assoc_strength_df
     tick_values = [0.98, 0.99, 1.00, 1.01, 1.02, 1.03]
     cbar = ax.collections[0].colorbar
     cbar.set_ticks(tick_values)
-    cbar.set_ticklabels(["0.98", "0.99", "1.00", "1.01", "1.02", "1.03"])
+    cbar.set_ticklabels([f"{value:.2f}" for value in tick_values])
+    cbar.ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.2f}"))
 
     plt.tight_layout()
     plt.savefig("UPvsMeas Heat map_associations.svg", bbox_inches="tight")

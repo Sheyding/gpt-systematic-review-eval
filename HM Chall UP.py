@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.ticker import FixedFormatter, FixedLocator, FuncFormatter
 from scipy.stats import chi2_contingency
 
 
@@ -149,6 +150,31 @@ def set_axis_labels(ax, x_counts, y_counts, dataframe):
     ax.set_yticklabels(y_labels, rotation=0)
 
 
+def set_decimal_colorbar_labels(cbar, decimals=0):
+    ticks = cbar.get_ticks()
+    labels = [f"{value:.{decimals}f}" for value in ticks]
+    cbar.minorticks_off()
+    cbar.ax.yaxis.set_major_locator(FixedLocator(ticks))
+    cbar.ax.yaxis.set_major_formatter(FixedFormatter(labels))
+
+
+def build_tick_values(values, step=0.02):
+    minimum = float(np.nanmin(values))
+    maximum = float(np.nanmax(values))
+    start = np.floor(minimum / step) * step
+    end = np.ceil(maximum / step) * step
+    tick_count = int(round((end - start) / step)) + 1
+    return np.round(start + np.arange(tick_count) * step, 2)
+
+
+def build_tick_range(values, step=0.02):
+    minimum = float(np.nanmin(values))
+    maximum = float(np.nanmax(values))
+    start = np.floor(minimum / step) * step
+    end = np.ceil(maximum / step) * step
+    return round(start, 2), round(end, 2)
+
+
 def main():
     df = pd.read_csv(CSV_PATH)
     df = df[pd.to_numeric(df["Year"], errors="coerce") > 2010]
@@ -169,42 +195,28 @@ def main():
     print(significance_df)
 
     plt.figure(figsize=(10, 6))
-    ax = sns.heatmap(
-        heatmap_data,
-        annot=True,
-        fmt="d",
-        cmap=CUSTOM_CMAP,
-        cbar_kws={"label": "Count"},
-    )
-    plt.xlabel("CCA Challege Categories")
-    plt.ylabel("Urban Development Constraint Categories")
-    set_axis_labels(ax, challenge_counts, problem_counts, heatmap_data)
-    plt.tight_layout()
-    plt.savefig("UPvsChall Heat map.svg", bbox_inches="tight")
-    plt.show()
+    tick_min, tick_max = build_tick_range(assoc_strength_df.values, step=0.02)
 
-    plt.figure(figsize=(10, 6))
     ax = sns.heatmap(
         assoc_strength_df,
         annot=True,
         fmt=".2f",
         cmap="PiYG",
-        norm=colors.LogNorm(
-            vmin=assoc_strength_df.values.min(), vmax=assoc_strength_df.values.max()
-        ),
+        norm=colors.LogNorm(vmin=tick_min, vmax=tick_max),
         cbar_kws={"label": "Association"},
     )
     plt.xlabel("CCA Challege Categories")
     plt.ylabel("Urban Development Constraint Categories")
     set_axis_labels(ax, challenge_counts, problem_counts, heatmap_data)
 
-    tick_values = [0.94, 0.96, 0.98, 1.00, 1.02, 1.04]
+    tick_values = build_tick_values(assoc_strength_df.values, step=0.02)
     cbar = ax.collections[0].colorbar
     cbar.set_ticks(tick_values)
-    cbar.set_ticklabels(["0.94", "0.96", "0.98", "1.00", "1.02", "1.04"])
+    set_decimal_colorbar_labels(cbar, decimals=2)
 
     plt.tight_layout()
-    plt.savefig("UPvsChall Heat map_associations.svg", bbox_inches="tight")
+    plt.savefig("UPvsChall Heatmap_associations.svg", bbox_inches="tight")
+    plt.savefig("UPvsChall Heatmap_associations.png", bbox_inches="tight", dpi=300)
     plt.show()
 
 
