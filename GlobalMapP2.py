@@ -21,35 +21,48 @@ from matplotlib.ticker import FuncFormatter
 def plot_publications_per_country_map(ax):
     font_size = plt.rcParams["font.size"] + 2
     # Use Natural Earth data via Cartopy so the map works without a checked-in shapefile.
+    # 50m resolution so small countries (Singapore, Malta, Bahrain, ...) are included.
     world = gpd.read_file(
         shpreader.natural_earth(
-            resolution="110m", category="cultural", name="admin_0_countries"
+            resolution="50m", category="cultural", name="admin_0_countries"
         )
     )
 
-    # Load counts
-    counts = pd.read_csv("country_counts2.csv")  # columns: ISO3,count
+    # Load counts. "utf-8-sig" drops a hidden BOM that Excel can add; codes are
+    # cleaned so stray spaces or lower-case letters (e.g. "IRN ") still match.
+    counts = pd.read_csv("country_counts2.csv", encoding="utf-8-sig", dtype={"ISO3": str})
+    counts["ISO3"] = counts["ISO3"].str.strip().str.upper()
+    counts = counts.groupby("ISO3", as_index=False)["count"].sum()
 
-    # Merge datasets
-    merged = world.merge(counts, left_on="ISO_A3", right_on="ISO3", how="left")
-    merged["count"] = merged["count"].fillna(0)
+    # Natural Earth sets ISO_A3 to "-99" for some countries (e.g. France, Norway),
+    # so fall back to ADM0_A3, which always holds a 3-letter code.
+    world["ISO3_CODE"] = world["ISO_A3"].where(world["ISO_A3"] != "-99", world["ADM0_A3"])
+
+    # Report any country in the CSV that has no shape on the map.
+    unmatched = sorted(set(counts["ISO3"]) - set(world["ISO3_CODE"]))
+    if unmatched:
+        print("WARNING: codes in country_counts2.csv not found on the map:", unmatched)
+
+    # Merge datasets. Countries with no mentions stay NaN and are drawn white.
+    merged = world.merge(counts, left_on="ISO3_CODE", right_on="ISO3", how="left")
 
     # ax = plt.axes(projection=ccrs.Robinson())
     ax.set_global()
-    ax.coastlines()
-    ax.add_feature(cfeature.BORDERS, linestyle=":")
+    ax.coastlines(resolution="50m")
+    ax.add_feature(cfeature.BORDERS.with_scale("50m"), linestyle=":")
 
     # Log-transform (avoid zero/negative)
     # merged['log_count'] = np.log10(merged['count'].replace(0, np.nan))
 
     # set vmin/vmax to your data range (must be > 0 for LogNorm)
-    positive_counts = merged.loc[merged["count"] > 0, "count"]
-    norm = LogNorm(vmin=min(0.5, positive_counts.min()), vmax=merged["count"].max())
+    # vmin=1 so countries mentioned once get the lightest colour of the scale.
+    norm = LogNorm(vmin=1, vmax=merged["count"].max())
 
-    # linear colormap from white to target color
+    # Colormap from a light tint of the target colour (25% of #8594b3 blended
+    # with white, same hue) to #8594b3, so 1 mention is visibly different from 0.
     cmap = LinearSegmentedColormap.from_list(
         "the_awesome_shefali",
-        [(0, "white"), (1, "#8594b3")],
+        [(0, "#e1e4ec"), (1, "#8594b3")],
         N=256,
     )
 
@@ -62,7 +75,7 @@ def plot_publications_per_country_map(ax):
         legend=True,
         cmap=cmap,
         norm=norm,
-        missing_kwds={"color": "#eeeeee", "edgecolor": "none", "label": "No data"},
+        missing_kwds={"color": "white", "edgecolor": "0.8", "linewidth": 0.5},
     )
 
     cbar_ax = ax.get_figure().axes[-1]
