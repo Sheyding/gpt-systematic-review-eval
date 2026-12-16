@@ -1,0 +1,11 @@
+{
+ "Coordination & fragmented responsibility": "coordinat|fragment|silo|compartment|integrat|collaborat|cooperat|mandate|responsibilit|jurisdiction|overlapp|cross-boundary|administrative boundar|inter-?agency|inter-?departmental|multi-?level|layers of government|between (?:different )?(?:agencies|departments|sectors|levels|institutions|authorities|municipalities|government)|across (?:agencies|departments|sectors|levels|institutions|authorities|municipalities|government|administrative)|multiple (?:agencies|actors|stakeholders|institutions|authorities|departments)|sectoral",
+ "Funding & costs": "fund|financ|budget|\\bcosts?\\b|costly|money|invest|fiscal|subsid|tariff|pric|revenue|\\bfees?\\b|afford|expens|monetar|payback|economic",
+ "Staff, capacity & resources": "capacit|staff|expertise|skill|personnel|human resource|manpower|workforce|training|(?<!water )(?<!natural )\\bresources?\\b",
+ "Regulation, policy & enforcement": "regulat|\\blaws?\\b|legal|legislat|enforc|polic|standard|guideline|\\bcodes?\\b|permit|\\brules?\\b|\\brights\\b|by-?law|compliance",
+ "Land & spatial planning": "\\bland|spatial|zoning|\\bspace|property|propert|tenure|encroach|informal (?:settlement|development|housing)",
+ "Political will, leadership & short-termism": "politic|leader|commitment|priorit|short-?term|electoral|election|corrupt|vested|continuity|turnover",
+ "Participation & stakeholders": "participat|engag|stakeholder|communit|consult|trust|inclusi|public involvement|citizen",
+ "Information, data & monitoring": "\\bdata\\b|information|monitor|evaluat|knowledge|forecast|evidence",
+ "Operation & maintenance": "mainten|maintain|operat|upkeep|o&m"
+}
