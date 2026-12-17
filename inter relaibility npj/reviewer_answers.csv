@@ -1,0 +1,879 @@
+Paper ID,Reviewer,Question,Original answer
+38062209,R1,Adaptation challenges,failure to account for environmnetal changes and behaivoral changes in modelling scenarios
+38062209,R2,Adaptation challenges,"The implementation of technical adaptation measures discussed in the study (i.e., urine separation toilets and on-site or in-sewer treatment would also reduce nutrient and water loads reaching wastewater treatment plants) is limited by installation costs, and a lack of storage space for waste, municipal services (e.g., waste removal and processing) and social acceptance."
+38062209,R3,Adaptation challenges,"In the introduction it is stated that there is a lack of tools and guidelines for climate change impact asssessment in hydrology. And to date, most investigations have focused on changes in the natural environment with little regard to changes in human behaviour towards climate change. There are no other challenges in adaptation of water systems discussed."
+38062209,R4,Adaptation challenges,"Lack of techinal innovation, uncertainties in climate scenarios,"
+38062209,R5,Adaptation challenges,city growth will continue and so underlying water supply and waste water systems are not sufficent and will even be less sufficient with more inhabitants
+38062209,R6,Adaptation challenges,"costs and logistics, lack of space, lack of municipal waste service, social acceptance"
+38062209,R7,Adaptation challenges,- wholesale replacement of combined sewers is not feasible due to the cost and logistics of re-construction
+38062209,R1,Adaptation measures,structural/physical/anticipatory
+38062209,R2,Adaptation measures,Structural and physical adaptation (= sustainable urban drainage systems; SUDS); Technical Adaptation (= water saving measures)
+38062209,R3,Adaptation measures,"Structural/Physical adaptation: (sustainable) urban drainage systems, stormwater disconnection from combined sewers;"
+38062209,R4,Adaptation measures,"Sustainable Urban Drainage systems (SUDS), Swales, Rain-Garden, porous pavements, Greenroofs, Open Water channels, ponds"
+38062209,R5,Adaptation measures,"institutional/ policy adaptation -> implementing curret trends in urban water management, fostering of further city development //  technological adaptation -> fostering more climate change scenarios and models"
+38062209,R6,Adaptation measures,"sustainable urban drainage systems, replacement of combined sewers, are advances in sanitary engineering and low-water use appliances, urine separation toilets and on-site or in-sewer treatment, disconnection of impervious areas from combined sewer system,"
+38062209,R7,Adaptation measures,"- increase drainage capabilities
+- renovation or stormwater disconnection of sewer system
+- water demand reduction"
+38062209,R1,Circularity of water,Implicit: mentions SUDS and Blue green infraestructure
+38062209,R2,Circularity of water,No
+38062209,R3,Circularity of water,No
+38062209,R4,Circularity of water,No
+38062209,R5,Circularity of water,Implicit (e.g. hydology cycle and the impacts on it by climate change)
+38062209,R6,Circularity of water,"Implicit: ""In the last decade, there has been a paradigm shift towards urban water recovery
+and re-use where the primary objective is to limit the
+impacts of urbanisation on the wider water system"""
+38062209,R7,Circularity of water,"No, even though capabilities of wastewater facilities are core topic of the paper"
+38062209,R1,Climate change mentioned,Yes
+38062209,R2,Climate change mentioned,yes
+38062209,R3,Climate change mentioned,Yes
+38062209,R4,Climate change mentioned,Yes
+38062209,R5,Climate change mentioned,YES
+38062209,R6,Climate change mentioned,Yes
+38062209,R7,Climate change mentioned,Yes
+38062209,R1,Geographic location,"Sweden, Europe"
+38062209,R2,Geographic location,"Sweden, Europe"
+38062209,R3,Geographic location,"Sweden, Europe"
+38062209,R4,Geographic location,"Sweden, Europe"
+38062209,R5,Geographic location,"Sweden, Europe"
+38062209,R6,Geographic location,Sweden
+38062209,R7,Geographic location,"Helsingborg, South Sweden"
+38062209,R1,Natural hazards,Floodings/ fresh water availability
+38062209,R2,Natural hazards,heavy rainfall (more frequent and intense rainstorm events)
+38062209,R3,Natural hazards,"heavy rainfall, rainstorm events,"
+38062209,R4,Natural hazards,"Intense rainstorm events,"
+38062209,R5,Natural hazards,heavy rainfall (due to that overflows of untreated wastewater -> leads to pollution)
+38062209,R6,Natural hazards,urban flooding
+38062209,R7,Natural hazards,Heavy rainfalls
+38062209,R1,Population,123000
+38062209,R2,Population,123000
+38062209,R3,Population,0.1 Mio
+38062209,R4,Population,123000
+38062209,R5,Population,"123,000 inhabitants"
+38062209,R6,Population,< 1 million
+38062209,R7,Population,105.000
+38062209,R1,Research method,Quantitative
+38062209,R2,Research method,quantitative
+38062209,R3,Research method,Mixed qualitative and quantitative
+38062209,R4,Research method,Quantitative
+38062209,R5,Research method,quantitative
+38062209,R6,Research method,Quantitative
+38062209,R7,Research method,calculation of wastewater flows
+38062209,R1,Sustainability mentioned,Yes
+38062209,R2,Sustainability mentioned,yes
+38062209,R3,Sustainability mentioned,Yes
+38062209,R4,Sustainability mentioned,Yes
+38062209,R5,Sustainability mentioned,YES
+38062209,R6,Sustainability mentioned,Yes
+38062209,R7,Sustainability mentioned,Yes
+38062209,R1,Type of case study analysis,Single Case Study
+38062209,R2,Type of case study analysis,single case study
+38062209,R3,Type of case study analysis,Single-case
+38062209,R4,Type of case study analysis,Single Case
+38062209,R5,Type of case study analysis,single-case study
+38062209,R6,Type of case study analysis,Single-case design
+38062209,R7,Type of case study analysis,Single City
+38062209,R1,Type of methodology,"Modelling, Scenario"
+38062209,R2,Type of methodology,model simulations for present day and several future scenarios (with the  Danish Hydrological Institute (DHI) MOUSE (MOdel of Urban SEwers) model)
+38062209,R3,Type of methodology,"Hydrological modelling, urban drainage model, regional climate model, climate change impact assessment, social-economic storylines"
+38062209,R4,Type of methodology,"Storylines, Scenario Analysis, Modelling"
+38062209,R5,Type of methodology,DHI MOUSE simulations
+38062209,R6,Type of methodology,"numerical modelling of the sewer system; regional climate model simulations; scenarios of future population, water usage, technological measures"
+38062209,R7,Type of methodology,quantitative
+38062209,R1,Urban problems,"urbanisation, impervious surface"
+38062209,R2,Urban problems,combined sewer overflows (CSO) and pumping station overflows of untreated waste water to local receiving waters following heavy rainfall (urban drainage problems); urbanisation and climate change will worsen the drainage problem; both togther will create the worst drainage problems
+38062209,R3,Urban problems,"Population growth, urbanisation, combined sewer overflow, pumping station overflows,"
+38062209,R4,Urban problems,"Sewer overflows, surface water pollution, urbanisation"
+38062209,R5,Urban problems,"continued urbanisation on waste and stormwater flows, combined sewer system and waste water treatment plant in the city are already prone to problems (CSO / combined sewer overflows)"
+38062209,R6,Urban problems,"urban growth, combined sewer system, water pollution through nutrients, urbanisation, soil sealing"
+38062209,R7,Urban problems,"urban flooding due to heavy rain falls, combined sewer system and drainage problems: ""city growth and projected increases in precipitation, both together and alone, are set to worsen the current drainage problems"""
+38075207,R1,Adaptation challenges,"governance structures—and related political
+implications/ knowledge gaps"
+38075207,R2,Adaptation challenges,"Adaptation challenges include skepticism about the effectiveness and functionality of NBS, for example to solve water management-related challenges, and maintenance challenges and cost burden (for example due to lack of finances to buy materials to repair systems)."
+38075207,R3,Adaptation challenges,"As challenges in the implementation of nature based solutions in informal settlements in two African cities two challenges have eben identified: Emergence of conflicts (wit landlords) when inplementing NBS and challenges in maintaining the NBS like lack of materials, lack of fincance, lack of technical knowledge. Not clearly stated as a challenge, but mentioned several times, was the skepticism of communities about the efectiveness and functionality of NBS to solve water management-related challenges and the higher trust in gray infrastructure. Also not clearly stated as challenges was that small-scale NBS are easier to implement, but ecological impact at larger scale limited, and that better monitoring and evaluation frameworks are needed to support decision-making because monitoring and evaluation frameworks are often designed for larger scales and therefore too complex."
+38075207,R4,Adaptation challenges,"Lack of familiarty with NBS, lack of finances for maintenence"
+38075207,R5,Adaptation challenges,rapid urbanisation
+38075207,R6,Adaptation challenges,"lack of familiaritiy with the concepts of NBS, skepticism about the functionality of NBS, concerns about potential displacement of inhabitants, problems with the maintenance & repairs due to costs; limited resources, governance constraints, conflicts with landlords, waste dumping; absence of governmental responsibility leads to shared responsibility across the community, which is an additional burden for the inhabitants; Knowledge gaps in the practice of NBS for water management in informal settlements"
+38075207,R7,Adaptation challenges,"- maintenance responsibilities and cost burdens
+- disconnects between short-term actions and long-term plans
+- sectoral silos
+- paradigm of growth which puts pressure on urban green"
+38075207,R1,Adaptation measures,ecosystem-based adaption/ social adaption/ antcipatory /reactive
+38075207,R2,Adaptation measures,Structural / Physical Adaptation and Ecosystem-based Adaptaton (= nature-based solutions)
+38075207,R3,Adaptation measures,Structural/Physical adaptation: nature based solutions
+38075207,R4,Adaptation measures,"Rainwater harvesting, Filter drain, stormwater detention, rain gardens, permeable pavings, riverbank stabilisation"
+38075207,R5,Adaptation measures,institutional/ policy adaptation -> process of co-design and co-implementation (new form of participation) - community-based adaptation strategies // ecosystem-based adaptation -> NBS
+38075207,R6,Adaptation measures,"Nature-based solutions: rainwater harvesting, stormwater detention, permeable paving, filter drain, bioretention, planter beds, river bank stabilization & soil erosion contral, simplified sewer system, rain garden, biogas plant (for waste decomposition)"
+38075207,R7,Adaptation measures,"NBS! Table 2 provides overview of several measures. Main measureas from before:
+- co-design and co-implementation
+- integration of gray components into green infrastructure to create hybrid systems"
+38075207,R1,Circularity of water,"Implicit: mentions nature based solutions such as water harvesting, rain garden, bioretention etc."
+38075207,R2,Circularity of water,no
+38075207,R3,Circularity of water,No
+38075207,R4,Circularity of water,No
+38075207,R5,Circularity of water,NO
+38075207,R6,Circularity of water,"Implicit: ""School teachers involved in the projects have used the project to teach children about water recycling."""
+38075207,R7,Circularity of water,No
+38075207,R1,Climate change mentioned,Yes
+38075207,R2,Climate change mentioned,yes
+38075207,R3,Climate change mentioned,Yes
+38075207,R4,Climate change mentioned,Yes
+38075207,R5,Climate change mentioned,YES
+38075207,R6,Climate change mentioned,Yes
+38075207,R7,Climate change mentioned,Yes
+38075207,R1,Geographic location,"Kenia and Tansania, Africa"
+38075207,R2,Geographic location,Kenya and Tanzania (Africa)
+38075207,R3,Geographic location,"Kenia, Tanzania, Africa"
+38075207,R4,Geographic location,"Kenya, Tanzania, Africa"
+38075207,R5,Geographic location,"Kenya and Tanzania, Africa"
+38075207,R6,Geographic location,"Kenya, Tansania"
+38075207,R7,Geographic location,"Nairobi and Dar es Salaam, Kenya and Tanzania"
+38075207,R1,Natural hazards,Floodings
+38075207,R2,Natural hazards,heavy rainfall; soil erosion and flooding at riverbanks;
+38075207,R3,Natural hazards,"flooding, heavy rainfall"
+38075207,R4,Natural hazards,"Floods, drought, heatwaves"
+38075207,R5,Natural hazards,flooding
+38075207,R6,Natural hazards,riverine and urban flooding
+38075207,R7,Natural hazards,"floods, droughts and heatwaves"
+38075207,R1,Population,Not specified
+38075207,R2,Population,not mentioned
+38075207,R3,Population,"4.8 Mio, 7.7 Mio"
+38075207,R4,Population,5 million
+38075207,R5,Population,not mentioned
+38075207,R6,Population,1 - 5 million & 5 - 10 million
+38075207,R7,Population,5.3 - 7 M
+38075207,R1,Research method,Qualitative Social Science
+38075207,R2,Research method,qualitative
+38075207,R3,Research method,Qualitative
+38075207,R4,Research method,Qualitative
+38075207,R5,Research method,mixed
+38075207,R6,Research method,Qualitative
+38075207,R7,Research method,grounded analysis of NBS projects (Stakeholder interviews)
+38075207,R1,Sustainability mentioned,Yes
+38075207,R2,Sustainability mentioned,yes
+38075207,R3,Sustainability mentioned,Yes
+38075207,R4,Sustainability mentioned,Yes
+38075207,R5,Sustainability mentioned,YES
+38075207,R6,Sustainability mentioned,Yes
+38075207,R7,Sustainability mentioned,Yes
+38075207,R1,Type of case study analysis,Multi-case study
+38075207,R2,Type of case study analysis,comparitive case design (two cities)
+38075207,R3,Type of case study analysis,Multi-case design (none-comparative)
+38075207,R4,Type of case study analysis,Two Case Comparative
+38075207,R5,Type of case study analysis,comparative case
+38075207,R6,Type of case study analysis,Comparative case design
+38075207,R7,Type of case study analysis,"Two cities, three sites"
+38075207,R1,Type of methodology,surveys/ online surveys/ participant observation
+38075207,R2,Type of methodology,Focus Group Discussions (FGDs) and surveys
+38075207,R3,Type of methodology,"focus group discussions, online surveys, key informant interviews"
+38075207,R4,Type of methodology,"Surveys, Focus group discussions"
+38075207,R5,Type of methodology,"online surveys, focus group discussion"
+38075207,R6,Type of methodology,"Focus Group Discussions, surveys"
+38075207,R7,Type of methodology,qualitative
+38075207,R1,Urban problems,poor planning/ rapid urbanisation/ informal settlements
+38075207,R2,Urban problems,informal settlements with a high density of population; widespread absence of adequate drainage and solid waste disposal systems; sewage overflows; rapid urbanization; the loss of green space in Africa’s informal settlements; lack of sanitation
+38075207,R3,Urban problems,"rapid urbanization, high levels of poverty, lack of access to water and sanitation, loss of green space and functioning ecosystems, absence of adequate drainage and solid waste disposal systems,"
+38075207,R4,Urban problems,"Rapid urbanisation, informal settlements, lack of water access"
+38075207,R5,Urban problems,"informal settlements, negative (post-) colonial heritage in terms of localisations, high levels of population density, low-lying  coastal city"
+38075207,R6,Urban problems,"informal settlements, housing close to river slopes, lack of drainage and waste disposal, high population density, governance demolishing informal housing in floodprone areas without providing alternative options"
+38075207,R7,Urban problems,"poor planning, rapid urbanization, high levels of poverty and particularly in informal settlements, lack of access to basic services such as water and sanitation, and loss of green space and functioning ecosystems"
+38075286,R1,Adaptation challenges,Ilegal urban development both formal and informal/limited access to good quality spatial data / lack of planning coordination / financial
+38075286,R2,Adaptation challenges,"Challenges include inadequate collaboration between actors, limited variety of stakeholders involved, lack of coordination, insufficient capacity, skills and resources of local governments, limited access to high-quality spatial data, absence of involvement on a regional level (namely the ‘provincial scale’), lack of political will and knowledge sharing, and persistent problems with illegal developments (settlements)."
+38075286,R3,Adaptation challenges,"As barriers to successful strategic planning in water management (without connection to climate change), budgetary issues,  lack of political will and lack of knowledge sharing are identified. The most frequently identified barrier was limited access to good quality spatial data with the underlying causes dispersed sources of data, limited sharing between stakeholders, absence of centrally coordinated shared data platform, lack of resources (skills and finances) for data collection. And illegal urban developments/settlements jeopardise appropriate urban water management."
+38075286,R4,Adaptation challenges,"Lack of regional participation, lack of stakeholder participation, corruption, data availability,"
+38075286,R5,Adaptation challenges,(rapid) urbanisation affects water quality and water quantity and the availability of safe water supply = complex system
+38075286,R6,Adaptation challenges,"Structure of governance leaving out regional coordination, ignorance of laws, lack of participatory design, stakeholder involvement, and community representation; lack of funding, lack of data organisation; lack of skill and expertise in governmental institutions;"
+38075286,R7,Adaptation challenges,"- inadequate collaboration between actors, 
+- insufficient capacity and resources of local governments 
+- limited access to high-quality spatial data
+- organisational capacity deficits within local government"
+38075286,R1,Adaptation measures,ecosystem-based adaption/ antcipatory /reactive
+38075286,R2,Adaptation measures,Structural / Physical Adaptation and Ecosystem-based Adaptaton (= nature-based solutions)
+38075286,R3,Adaptation measures,None
+38075286,R4,Adaptation measures,None
+38075286,R5,Adaptation measures,"ecosystem-based adaptation (NBS) // institutional  adaptation (laws and legislation, implementation of sustainable urban water management)"
+38075286,R6,Adaptation measures,Planning support system (technological adaptation)
+38075286,R7,Adaptation measures,"- higher levels of urban green space and the implementation of NBS
+- regulations on maximum impervious space, peak runoff and water quality"
+38075286,R1,Circularity of water,Implicit: mentions sustainable water management and practices as well as nature based solutions.
+38075286,R2,Circularity of water,no
+38075286,R3,Circularity of water,No
+38075286,R4,Circularity of water,No
+38075286,R5,Circularity of water,NO
+38075286,R6,Circularity of water,No
+38075286,R7,Circularity of water,No
+38075286,R1,Climate change mentioned,No
+38075286,R2,Climate change mentioned,"no (only in titles of cited literatur, i.e. in the references)"
+38075286,R3,Climate change mentioned,No
+38075286,R4,Climate change mentioned,No
+38075286,R5,Climate change mentioned,NO
+38075286,R6,Climate change mentioned,No
+38075286,R7,Climate change mentioned,No
+38075286,R1,Geographic location,"Indonesia, Asia"
+38075286,R2,Geographic location,Indonesia; Asia and Oceania
+38075286,R3,Geographic location,"Indonesien, Asien"
+38075286,R4,Geographic location,"Indonesia, Asia"
+38075286,R5,Geographic location,"Indonesia, South-East Asia"
+38075286,R6,Geographic location,Indonesia
+38075286,R7,Geographic location,"Surabaya and Bogor, Indonesia"
+38075286,R1,Natural hazards,Floodings/ water quality
+38075286,R2,Natural hazards,very high rainfall; flooding
+38075286,R3,Natural hazards,urban flood
+38075286,R4,Natural hazards,Floods
+38075286,R5,Natural hazards,"high rainfall, flooding, pollution, deteriorating water supply"
+38075286,R6,Natural hazards,urban flooding
+38075286,R7,Natural hazards,Heavy rainfalls (implicitly)
+38075286,R1,Population,"1,043,070"
+38075286,R2,Population,"""just under 1 million"" (first city); for the second no number mentioned"
+38075286,R3,Population,"1.1 mio, 3 Mio"
+38075286,R4,Population,1 million
+38075286,R5,Population,just under 1 million
+38075286,R6,Population,< 1 million
+38075286,R7,Population,1.3 - 2.9 M
+38075286,R1,Research method,Qualitative Social Science
+38075286,R2,Research method,qualitative
+38075286,R3,Research method,Qualitative
+38075286,R4,Research method,Qualitative
+38075286,R5,Research method,qualitative
+38075286,R6,Research method,Qualitative
+38075286,R7,Research method,Stakeholder Interviews and workshops
+38075286,R1,Sustainability mentioned,Yes (sustainable)
+38075286,R2,Sustainability mentioned,"no (only in titles of cited literatur, i.e. in the references)"
+38075286,R3,Sustainability mentioned,Yes
+38075286,R4,Sustainability mentioned,Yes
+38075286,R5,Sustainability mentioned,YES
+38075286,R6,Sustainability mentioned,Yes
+38075286,R7,Sustainability mentioned,Yes
+38075286,R1,Type of case study analysis,Single Case Study
+38075286,R2,Type of case study analysis,comparitive case design (two cities)
+38075286,R3,Type of case study analysis,Multi-case design (none-comparative)
+38075286,R4,Type of case study analysis,Single Case
+38075286,R5,Type of case study analysis,comparative case
+38075286,R6,Type of case study analysis,Single-case design
+38075286,R7,Type of case study analysis,Two cities
+38075286,R1,Type of methodology,semi-structured interviews/participatory workshops
+38075286,R2,Type of methodology,semi-structured interviews and participatory workshops
+38075286,R3,Type of methodology,"semi-structured interviews, participatory workshops"
+38075286,R4,Type of methodology,"Semi-Structured Interviews, workshops"
+38075286,R5,Type of methodology,"PSS (spatial software and planning support systems), qualitative social science approach, semi-structured interviews, participatory workshops"
+38075286,R6,Type of methodology,"Interviews, participatory workshops"
+38075286,R7,Type of methodology,qualitative and quantitative
+38075286,R1,Urban problems,urbanisation/ increased runoff
+38075286,R2,Urban problems,"frequent flooding, increasing pollution and deteriorating water supply"
+38075286,R3,Urban problems,deteriorating water quality
+38075286,R4,Urban problems,"Pollution, urbanisation, increased runoff, informal develpments"
+38075286,R5,Urban problems,undeveloped areas are likely to be decreased in the near future
+38075286,R6,Urban problems,"water quality, water supply, soil sealing, illegal urban developments"
+38075286,R7,Urban problems,urban floods and deteriorating water quality
+38075373,R1,Adaptation challenges,"institutional environment eg. Modes of governance, lak of interdisciplinarity"
+38075373,R2,Adaptation challenges,"Challenges of city-to-city learning processes (! note the challenges mentioned are realted to the learning processes not to adaptation in general) include slow and costly learning processes, public budgets that are under pressure, not having a clear picture of one’s (city) own systemic strengths and weaknesses (introspection often missing), not creating a shared vision/ mutual understanding of struggles and histories, to overcome geographical and cultural differences between the cities, or that not both cities seeing each other as ""equal partners"" in these learning processes. In addition, exisiting differences in the institutional environment (e.g., modes of governance, level of interdisciplinarity) could hamper the implementation of ‘imported’ ideas."
+38075373,R3,Adaptation challenges,"The paper only discusses what challenges and barriers there are in the knowledge exchange between cities, so about that there are challenges in transferring one water-adaptation prjoect from one city to another. The challenges identified are differences in the organizations involved (differences in government systems caused lack of organizational proximity and a cognitive distance between actors; different systems cause differences in who holds which knowledge and if it is shared or not); the combination of a centralized governance and changeable leadership makes it hard to set up projects that involve a longer time frame."
+38075373,R4,Adaptation challenges,"Short term focussed politics, inclusion of multiple tzpes of knowledge, percieved superiority of first world stakeholers"
+38075373,R5,Adaptation challenges,"not explicitly mentioned, but what could be listed here: lack of inclusion of social aspects in planning drought resilience based on demographies and lack of focus on vulnerabilities"
+38075373,R6,Adaptation challenges,"lack of participation of citizens, NGOs, companies; loss of institutional memory & expertise in case of shifts in the personnel; strong hierarchical dependence on the authority leader and his/her political will; lack of public acceptance; organizational differences between collaborating cities; lack of flexibility in organizations; centralized knowledge at key experts with limited availability; lack of interdisciplinary capacity;"
+38075373,R7,Adaptation challenges,"- ""The combination of a centralized governance and changeable leadership makes it hard to set up projects that involve a longer time frame""
+- Knowledge highly centralized
+- few people involved able to connect different disciplines"
+38075373,R1,Adaptation measures,institutional
+38075373,R2,Adaptation measures,Structural / physical adaptation (= ‘Water Squares’)
+38075373,R3,Adaptation measures,"Structural/Physical: ""Water squares"" (retention areas for rain water);"
+38075373,R4,Adaptation measures,"Water Square, water retention ponds"
+38075373,R5,Adaptation measures,behavioral/ social adaptation -> learning as key principle in resilience-building // Use of matrix in other cities to create adaptation scenarios
+38075373,R6,Adaptation measures,"""water squares"": Multifunctional spaces with the ability for rainwater retention and infiltration; knowledge transfer between cities as adaptive measure"
+38075373,R7,Adaptation measures,"dikes, enhancing the quality of public space, concerted effort to interact (local authorities, stakeholder etc.)"
+38075373,R1,Circularity of water,No: city to city learning rather than focusing on water circularity
+38075373,R2,Circularity of water,"No; what is mentioned is ""a circular model of the process of city-to-city knowledge transfer""; but this is not meaned in the sense of water circularity"
+38075373,R3,Circularity of water,"Implicitly mentioned, maybe, when explaining that the ""hydraulic cycle"" of a lake system in Mexico City, that acted as natural drainage for precipitation run-off, has been extremly and irreversibly transformed."
+38075373,R4,Circularity of water,No
+38075373,R5,Circularity of water,Implicit (e.g. hydraulic cycle)
+38075373,R6,Circularity of water,No
+38075373,R7,Circularity of water,No
+38075373,R1,Climate change mentioned,Yes
+38075373,R2,Climate change mentioned,yes
+38075373,R3,Climate change mentioned,Yes
+38075373,R4,Climate change mentioned,Yes
+38075373,R5,Climate change mentioned,YES
+38075373,R6,Climate change mentioned,Yes
+38075373,R7,Climate change mentioned,Yes
+38075373,R1,Geographic location,"Mexico, north America and Netherlands, Europe"
+38075373,R2,Geographic location,"Mexico City --> Mexico, North America; Rotterdam --> The Netherlands, Europe"
+38075373,R3,Geographic location,"Netherlands, Europe, Mexico, North America"
+38075373,R4,Geographic location,"Netherlands, Europe. Mexico, North America"
+38075373,R5,Geographic location,"Netherlands, Europe / Mexico, South-America"
+38075373,R6,Geographic location,"Netherlands, Mexico"
+38075373,R7,Geographic location,Rotterdam and Mexico City
+38075373,R1,Natural hazards,Floodings/ fresh water availability/ runoff
+38075373,R2,Natural hazards,"Mexico City: flooding due to heavy precipitation and flash floods, heat waves (combined with a heavily urbanized area), and drought and water scarcity; Soil subsidence due to groundwater extraction from the aquifer below the city; Rotterdam: flooding due to heavy precipitation, flood risks from
+sea and rivers, and heat waves (combined with a heavily urbanized area), Drought and soil subsidence are an issue, but less than in Mexico City, partly also because drinking water is extracted from the river rather than the aquifer"
+38075373,R3,Natural hazards,"floods, droughts, heavy precipitation, flash floods, heat waves, sea-based flooding,"
+38075373,R4,Natural hazards,"Water scarcity, flash floods, heat waves, ocean floods, pluvial floods"
+38075373,R5,Natural hazards,"Mexico City -> flooding, water availability, unequal access to supply and to drainage drought, flash flood, heat waves, drought, water scarcity, groundwater extraction // Rotterdam ->"
+38075373,R6,Natural hazards,"Met. drought, socio-economic drought, urban flooding, riverine flooding, coastal flooding, soil subsidence due to groundwater extraction"
+38075373,R7,Natural hazards,"heavy precipitation and flash floods, heat waves, and drought"
+38075373,R1,Population,"8,9 million/0,6 million"
+38075373,R2,Population,8.9 million residents (Mexico City);  0.6 million residents (Rotterdam)
+38075373,R3,Population,"0.6 Mio, 8.9 Mio"
+38075373,R4,Population,"RD:1 million, CDMX: 10 million"
+38075373,R5,Population,Mexico City -> 8.9 mil. / Rotterdam -> 0.6 mil.
+38075373,R6,Population,5 - 10 million (Mexico) & < 1 million (NL)
+38075373,R7,Population,0.6 - 9.2 M
+38075373,R1,Research method,Qualitative
+38075373,R2,Research method,qualitative
+38075373,R3,Research method,Qualitative
+38075373,R4,Research method,Qualitative
+38075373,R5,Research method,qualitative
+38075373,R6,Research method,Qualitative
+38075373,R7,Research method,"explanatory case study: semi-structured interviews, site visits, and participant observation"
+38075373,R1,Sustainability mentioned,Yes
+38075373,R2,Sustainability mentioned,yes
+38075373,R3,Sustainability mentioned,Yes
+38075373,R4,Sustainability mentioned,Yes
+38075373,R5,Sustainability mentioned,YES
+38075373,R6,Sustainability mentioned,Yes
+38075373,R7,Sustainability mentioned,Yes
+38075373,R1,Type of case study analysis,Single Case Study
+38075373,R2,Type of case study analysis,comparitive case design (two cities)
+38075373,R3,Type of case study analysis,Multi-case design (none-comparative)
+38075373,R4,Type of case study analysis,Two Case Comparative
+38075373,R5,Type of case study analysis,comparative case
+38075373,R6,Type of case study analysis,Comparative case design
+38075373,R7,Type of case study analysis,Two Cities
+38075373,R1,Type of methodology,interviews/ semi-structure interviews/ participant observation
+38075373,R2,Type of methodology,"empirical, in-situ analysis = semi-structured interviews, site visits, and participant observation and a process-based analytical framework."
+38075373,R3,Type of methodology,"helicopter interviews, in-depth semi-structured interviews, site visits, participant observation"
+38075373,R4,Type of methodology,"Exploratory case study, in-situ analysis"
+38075373,R5,Type of methodology,"empirical in-situ analysis -> semi-structured interviews, site visits, participant observation"
+38075373,R6,Type of methodology,"interviews, participant observation"
+38075373,R7,Type of methodology,qualitative
+38075373,R1,Urban problems,urbanisation
+38075373,R2,Urban problems,"Mexico City: challenges and vulnerabilities to flooding and water availability due to the structural features of the water system, changed hydrological cycle in the basin, and unequal access to supply and to drainage services; Rotterdam: precipitation runoff in the low-lying polders due to more intense rain showers, and riverine and sea-based flooding in unembanked areas and flood risks in the polders"
+38075373,R3,Urban problems,"water scarcity, soil subsidence,"
+38075373,R4,Urban problems,"Soil subsidence, urban heat island"
+38075373,R5,Urban problems,rapid growing population of cities
+38075373,R6,Urban problems,floods and water shortages due to structure of water system; major human modification of the natural hydrological cycle; unequal access to water supply and drainage; urbanization
+38075373,R7,Urban problems,"general: providing adequate and safe housing, production activities and work, and resources (energy, food, and water)
+Mexiko City:  heavily urbanized area and water scarcity"
+38075652,R1,Adaptation challenges,"multi-level governance challenges, technical and non technical barriers, common framework"
+38075652,R2,Adaptation challenges,"Citizens do not fully understand the possible risks and impacts of water stress (there is little understanding with regards to how the water is used and distributed within the region, the linkages and interdependencies in relation to weather patterns, land use or environmental processes), and have limited acces to knowledge. Other challenges include lack of transparency and the sharing of information between stakeholders, lack of engagement of the local level in decision-making processes. Operational barriers: political cycles (no long-term strategy), fragmented, sometimes contradicting policies originating from different government levels, fragmentation of interests, responsibilities (including financial responsibilities) and tasks between stakeholders."
+38075652,R3,Adaptation challenges,"Many barriers and challenges for the implementation of water-reuse schemes were found: 
+different perceptions of water scarcity problem by stakeholders (citizens have limited access to information or information is not fully up- to date or too technical or limited incentives of stakeholders to communicate with citizens); fragmented knowledge due to lack of national or cross-sectorial monitoring of the water sector, reluctance of stakeholders to share information; outdated norms that limit the application of water-reuse schemes due to infrequent evaluation of policy (norms discriminate water based on its source rather than on its properties); top-down decision-making process where most stakeholders (academia, citizens) are often only informed and not involved, posing the risk of harming their interests; fragmented, sometimes contradicting policies; lack of sectorial, geographic and administrative alignment; little room for local entrepreneurial agents to enter the region's water sector; diverging interests of stakeholders; lack of long-term vision or strategy that extends beyond the political mandate of 4 years; interorganizational difficulties and strict regulations and procedural demands; lack of willingness or ability of citizens to pay for an extension of the dual networks and lack of funding to support that."
+38075652,R4,Adaptation challenges,"Local monopoly, lack of common criteria, legal clearance"
+38075652,R5,Adaptation challenges,little understanding only how water is used and distributed within the region // inhabitants are not willing to pay more for water
+38075652,R6,Adaptation challenges,"limited learning between stakeholders due to competition, lack of communication to citizens, lack of clarity in regulations for water reuse systems, monopolistic structure restricting entrepreneurship, limited involvement of academics and citizens in decision-making, political mandates of 4 years hindering long-term vision, Institutional Fragments, Infrastructure Regulations, overlapping responsibilities, Costs, conflicting policies, unclear responsibility for financing"
+38075652,R7,Adaptation challenges,"Many, very detailed results. Main results:
+- Coherent Legislative Frame Required to Support Water-Reuse
+- Realising Public Engagement for Non-Potable Water-Reuse
+- Pricing Water"
+38075652,R1,Adaptation measures,behavioral/ social/ institutional/ management/anticipatory
+38075652,R2,Adaptation measures,"Structural / physical adaptation (= a distribution network for reclaimed water, i.e. reuse of water for toilets)"
+38075652,R3,Adaptation measures,"Institutional/Policy adaptation: implementation of water-reuse schemes, progressive tax on water sonsumption, connection tax for new water distributions; Behavioral/Social adaptation: shifts in water use"
+38075652,R4,Adaptation measures,"wastewater reuse, desalination"
+38075652,R5,Adaptation measures,technological adaptation -> water reuse systems //  institutional/ policy adaptation -> coherent legislative frame anticipated for the reuse of water within the city and among other countries
+38075652,R6,Adaptation measures,"Water conservation, reuse of treated wastewater, water pricing. Those measures are discussed on a policy and a behavioral level."
+38075652,R7,Adaptation measures,"Many, very detailed desciption. Main results from conclusions:
+- reuse of waste water for for non-potable purposes
+- major changes are required in the way the water
+cycle is governed at the local, regional, national and international level
+- further development of governance capacity across
+multi-level governance layers."
+38075652,R1,Circularity of water,Implicit: mentions wates water reuse
+38075652,R2,Circularity of water,"yes, but implicit (""water cycle"", ""circular economy"", ""wastewater-reuse"")"
+38075652,R3,Circularity of water,"In the Introduction it says ""The European Comission has recognized the untapped potential of treated wastewater, and has called for ""closing the loop"" through a circular economy approach [11]."". In general it's about the re-use of waste water and uses the expressions ""water cycle"", ""water recycling"" and ""water reuse""."
+38075652,R4,Circularity of water,Yes
+38075652,R5,Circularity of water,Explicit (urban water reuse as promising concept to alleviate the growing water stress)
+38075652,R6,Circularity of water,"Explicit: Water-reuse is suggested and they refer to the concept of ""circular economy""."
+38075652,R7,Circularity of water,"Water cycle is mentioned and Circularity of water is the basis of the whole approach, as it deals with re-use possibilities of grey water."
+38075652,R1,Climate change mentioned,Yes
+38075652,R2,Climate change mentioned,yes
+38075652,R3,Climate change mentioned,Yes
+38075652,R4,Climate change mentioned,yes
+38075652,R5,Climate change mentioned,YES
+38075652,R6,Climate change mentioned,Yes
+38075652,R7,Climate change mentioned,Yes
+38075652,R1,Geographic location,"Spain, Europe"
+38075652,R2,Geographic location,"Spain, Europe"
+38075652,R3,Geographic location,"Spain, Europe"
+38075652,R4,Geographic location,"Spain, Europe"
+38075652,R5,Geographic location,"Spain, Europe"
+38075652,R6,Geographic location,Spain
+38075652,R7,Geographic location,Sabadel in Spain
+38075652,R1,Natural hazards,water stress
+38075652,R2,Natural hazards,heat risk and water scarcity
+38075652,R3,Natural hazards,"droughts, heat"
+38075652,R4,Natural hazards,water scarcity
+38075652,R5,Natural hazards,"water scarcity, droughts"
+38075652,R6,Natural hazards,Met. Drought
+38075652,R7,Natural hazards,Droughts
+38075652,R1,Population,208000
+38075652,R2,Population,"208,000 people"
+38075652,R3,Population,0.2 Mio
+38075652,R4,Population,200000
+38075652,R5,Population,"208,000 inhabitants"
+38075652,R6,Population,< 1 million
+38075652,R7,Population,216.000
+38075652,R1,Research method,Qualitative
+38075652,R2,Research method,qualitative
+38075652,R3,Research method,Qualitative
+38075652,R4,Research method,Qualitative
+38075652,R5,Research method,qualitative
+38075652,R6,Research method,Qualitative
+38075652,R7,Research method,"systematic assessment of the city of Sabadell (Koop et al.'s diagnostic framework used on city specific literature and sources, and in Stakeholder interviews)"
+38075652,R1,Sustainability mentioned,Yes
+38075652,R2,Sustainability mentioned,yes
+38075652,R3,Sustainability mentioned,Yes
+38075652,R4,Sustainability mentioned,yes
+38075652,R5,Sustainability mentioned,YES
+38075652,R6,Sustainability mentioned,No
+38075652,R7,Sustainability mentioned,No
+38075652,R1,Type of case study analysis,Single Case Study
+38075652,R2,Type of case study analysis,single case study
+38075652,R3,Type of case study analysis,
+38075652,R4,Type of case study analysis,Single Case
+38075652,R5,Type of case study analysis,single-case study
+38075652,R6,Type of case study analysis,Single-case design
+38075652,R7,Type of case study analysis,Single City
+38075652,R1,Type of methodology,Interviews/city blueprint framework / literature review
+38075652,R2,Type of methodology,"use of a diagnostic framework, the Water Governance Capacity Framework; desk study of scientific literature, official government sources, policy documents and grey literature; interviews"
+38075652,R3,Type of methodology,"literature review, semi-structured interviews, indicators"
+38075652,R4,Type of methodology,diagnostic framework and assessment
+38075652,R5,Type of methodology,"use of Water Governance Capacity Framework, desk study with help of City Blueprint Approach"
+38075652,R6,Type of methodology,Interviews
+38075652,R7,Type of methodology,qualitative
+38075652,R1,Urban problems,"population growth, agricultural sector, industry, groundwater depletion, salinization"
+38075652,R2,Urban problems,"High unemployment (18.4%) and a moderate average GDP per capita (25,684 USD/year) could affect urban water management investments."
+38075652,R3,Urban problems,"water scarcity, untreated waste water,"
+38075652,R4,Urban problems,stormwater management
+38075652,R5,Urban problems,domestic water cuts due to droughts
+38075652,R6,Urban problems,"Inadequate Infrastructure, Water stress"
+38075652,R7,Urban problems,Water scarity in drought periods
+38075658,R1,Adaptation challenges,lack of manegement and coordination
+38075658,R2,Adaptation challenges,"Adaptation and DRR are not high on the political agenda. Currently there is no formal adaptation, disaster risk reduction or prevention policies, practices or initiatives in place. Other challenges include often overlapping institutional organization and governance structure, elite-capturing and clientism in the service delivery and decision making processes in respect of land, housing, land use, planning, services and transport in the city, as well as political authoritarianism, repressive policy implementation and policy
+incoherence between Old Acts on the ground and new Acts on paper, as well as a lack of leaders and actors believing in equity and social justice issues."
+38075658,R3,Adaptation challenges,"About urban disaster risk reduction and adaptation they mention that there exist national level plans, but they are not certain to be adopted in specific cities, deal with broader disasters (at the coast), particially outdated, and Dhaka does not have specific guidelines to adopt disaster risk reduction and adaptation measures throughout the city, but some ""rhetorical suggestions"" like promoting urban greening and urban agriculture. Not specifically listed for climate change adaptations, but problems and challenges in urban planning are urcoordinated and overlapping interventions due to plurality of institutions, lack of administrative capacity to manage a city of that size, current city plans do not advocate for disaster risk reduction, prevention or adaptation measures."
+38075658,R4,Adaptation challenges,"Wealth Inequality,unjust distribution of land, lack of coordination"
+38075658,R5,Adaptation challenges,challenge is mainly that there is no adaptation and too many institutional actors which are challenged by too many natural disasters and growing urban population
+38075658,R6,Adaptation challenges,Scale mismatch of national adaptation plans versus local problems; outdated policy; missing policies on detailed adaptation planning; dependencies on local hierarchical forms of authority and power restricting access to resources most conducive to long-term stability and improvement; lack of risk profiling and other location-specific data; conflicting and often overlapping institutional organization and governance structure
+38075658,R7,Adaptation challenges,"- National Adaptation Programme of Action (NAPA, 2009) was not translated to adaptation measures on local level and is failing to incorporate disaster risk reduction measures in Detailed Area Plans (DAPs)"
+38075658,R1,Adaptation measures,institutional/ social adaption
+38075658,R2,Adaptation measures,Institutional / Policy Adaptaton
+38075658,R3,Adaptation measures,"Institutional/Policy adaptation: national adaptation programms, urban stucture plans with adaptation suggestions"
+38075658,R4,Adaptation measures,"Rooftop greening, rainwater harvesting"
+38075658,R5,Adaptation measures,no adaptation mentioned
+38075658,R6,Adaptation measures,Adaptation planning; collaborative and communicative planning;  planning tools and concepts
+38075658,R7,Adaptation measures,"A lot (all?) measures are discussed and have to be improved - not really any measures are successfully implemented. But ""strong social capital, supporting network and trust"" is one adaptive capacity mentioned"
+38075658,R1,Circularity of water,No: it is not specific to water management topic
+38075658,R2,Circularity of water,no
+38075658,R3,Circularity of water,No
+38075658,R4,Circularity of water,No
+38075658,R5,Circularity of water,NO
+38075658,R6,Circularity of water,No
+38075658,R7,Circularity of water,No
+38075658,R1,Climate change mentioned,Yes
+38075658,R2,Climate change mentioned,yes
+38075658,R3,Climate change mentioned,Yes
+38075658,R4,Climate change mentioned,Yes
+38075658,R5,Climate change mentioned,YES
+38075658,R6,Climate change mentioned,Yes
+38075658,R7,Climate change mentioned,Yes
+38075658,R1,Geographic location,"Bangladesh, Asia"
+38075658,R2,Geographic location,"India, Asia"
+38075658,R3,Geographic location,"Bangladesh, Asia"
+38075658,R4,Geographic location,"Bangladesh, Asia"
+38075658,R5,Geographic location,"Bangladesh, Asia"
+38075658,R6,Geographic location,Bangladesh
+38075658,R7,Geographic location,"Dhaka, Bangladesh"
+38075658,R1,Natural hazards,"earthquake, cyclone and floodings"
+38075658,R2,Natural hazards,"higher intensity of cyclones and flooding, and subsequent water logging"
+38075658,R3,Natural hazards,"cyclones, sea-level rise, flooding, extreme heat, earthquakes"
+38075658,R4,Natural hazards,"Floods, cyclones, earthquakes, disease"
+38075658,R5,Natural hazards,"insufficient urban water transport, floods, earthquakes, cyclones, heavy rainfall"
+38075658,R6,Natural hazards,"coastal floods, riverine floods, land erosion, prolonged water-logging, severe cyclones (heat & earthquakes are not water-related)."
+38075658,R7,Natural hazards,"earthquake, cyclone and flood"
+38075658,R1,Population,"10,634,347"
+38075658,R2,Population,over 17.6 million people
+38075658,R3,Population,17.6 Mio
+38075658,R4,Population,10 million
+38075658,R5,Population,"10,634,347 inhabitants"
+38075658,R6,Population,> 10 million
+38075658,R7,Population,10 M
+38075658,R1,Research method,Qualitative
+38075658,R2,Research method,qualitative
+38075658,R3,Research method,Qualitative
+38075658,R4,Research method,Qualitative
+38075658,R5,Research method,qualitative
+38075658,R6,Research method,Qualitative
+38075658,R7,Research method,Lit Review
+38075658,R1,Sustainability mentioned,Yes
+38075658,R2,Sustainability mentioned,"Implicit --> ""Sustainability"" is only mentioned in the cited references; but the text mention ""Sustainable urbanization"""
+38075658,R3,Sustainability mentioned,Yes
+38075658,R4,Sustainability mentioned,No
+38075658,R5,Sustainability mentioned,YES
+38075658,R6,Sustainability mentioned,Yes
+38075658,R7,Sustainability mentioned,No
+38075658,R1,Type of case study analysis,Single Case Study
+38075658,R2,Type of case study analysis,single case study
+38075658,R3,Type of case study analysis,Single-case
+38075658,R4,Type of case study analysis,Single Case
+38075658,R5,Type of case study analysis,single-case study
+38075658,R6,Type of case study analysis,Single-case design
+38075658,R7,Type of case study analysis,Single City
+38075658,R1,Type of methodology,assessment
+38075658,R2,Type of methodology,"analysing planning documents, historical documents, existing literature"
+38075658,R3,Type of methodology,"not specifically mentioned, probably something like a literature review"
+38075658,R4,Type of methodology,Unclear
+38075658,R5,Type of methodology,case description
+38075658,R6,Type of methodology,"qualitative ""city profile"" based on expertise, document analysis and scientific literature"
+38075658,R7,Type of methodology,qualitative
+38075658,R1,Urban problems,population growth/ unplanned urbanisation
+38075658,R2,Urban problems,"inequality, no efficient public transport, insufficient urban water transport, informality of living and jobs, no liveable city for the poor, ‘systemic invasion’ of the city's sensitive land around rivers, lakes and other water-bodies and wetlands (vital for flood retention and run-off) by the ‘elites’, foodborne and waterborne disases, road traffic injuries, rapid decrease in the groundwater level due to growing demand and lower rainwater recharge"
+38075658,R3,Urban problems,"rapid population growth, lack of public transport, daily traffic congestion, inequality, poverty, rapid land erosion, water-logging,"
+38075658,R4,Urban problems,"Unplanned urban growth, high population density, inadequate infrastructure, water contamination, pollution, grondwater depletion"
+38075658,R5,Urban problems,"unequalities (organically developed city without effective interventions) expecially for the poor, no sufficient public transport system, informal settlements, informal job systems, no formal adaptation or disaster risk reduction or prevention policy and practiced, location as island city (surrounded by four major river systems), low topography of city, health and well-being (especially of the poor) affected by natural disasters and lack of policies on this issues, no institutional coordination"
+38075658,R6,Urban problems,shortage of land supply and rapidly deteriorating urban environment; informal settlements / slums; poorly developed road and rail network; inequality; unplanned and rapid urban growth
+38075658,R7,Urban problems,"- no formal adaptation, disaster risk reduction or prevention policies, practices or initiatives in place
+- Dhaka Water Supply and Sewerage Authority (DWASA) and Dhaka Electricity Supply Company (DESCO) do not provide any utility services to the shanty towns that house around 40% of Dhaka's population
+- the city is losing critical land uses like rivers, lakes and other vital key water bodies (wetlands), crucial for flood water retention every day
+- groundwater table is depleting fast, not only due to growing demand but also due to rapid increase of built-up areas that do not allow the table replenished sufficiently by rain water."
+38075668,R1,Adaptation challenges,none
+38075668,R2,Adaptation challenges,"Institutional barriers to implement WSUD include a lack of understanding about urban water cycles, different interpretations of WSUD; WSUD values are not firmly embedded in the water and development sectors; limited skills and competencies to apply WSUD; a fragmented urban water space; a limiting regulatory environment for technological innovation; and, ineffective leadership. Other challenges iclude significant disconnection between local and state government agencies (which has subsequently resulted in gaps between urban water policy and practice) and no balance between centralised control and bottom up approaches for learning."
+38075668,R3,Adaptation challenges,"They discuss the weaknesses of centralised and decentralised governance and identify for centralised approaches the weakness that they overlook stakeholder interests, relavant stakeholders (urban planners, ecologists) and contextual knowledge (about particular areas, technologies, stakeholder relationships, history) and are therefor inappropriate for solving complex problems. Decentralised approaches may result in ineffective coordination and use of resources and limited knowledge sharing. A challenge is that reliance on formal institutions can lead to a silo mentality between different departments within and between organisations. Not explicitly mentioned as a challenge is that there appears to be a significant disconnect between local and state government agencies, which results in gaps between urban water policy and practice. Citing from other sources, they mention as barriers for facilitating a paradigm shift to water sensitive urban design the lack of understanding about urban water cycles, different interpretations of water sensitive urban design, WSUD values are not firmly embedded in the water and development sectors, limited skills and competencies to apply WSUD, a fragmented urban water space, limiting regulatory environment for technological innovation and ineffective leadership. This leads to that there is no city that has fully transformed to a water sensitive city, therefore there is no empirical evidence yet that this concept makes a city adaptive to change and resilient to extremes."
+38075668,R4,Adaptation challenges,"Lack of understanding, different values, lack of examples"
+38075668,R5,Adaptation challenges,"low capacity to solve complex (system-wide) challenges which allow to go beyond local policies which leads to illegitimate and unfair outcomes, institutional fragmentation due to decentralization"
+38075668,R6,Adaptation challenges,centralised governance has low capacity to solve complex problems (overlooking multi-faceted perspectives); centralised governance causes others to avoid responsibilities; decentralised governance uses ressources ineffectively and lacks share of knowledge; formal institutions show silo mentality; informal networks are vulnerable to lose knowledge and show an unstable level of interaction;
+38075668,R7,Adaptation challenges,"Table 4 gives an overview of weaknesses of specic forms of governance. These summarize the challanges to adaptation, e.g. through silo thinking. And in general:
+- a lack of understanding about urban water cycles; 
+- limited skills and competencies to apply WSUD; 
+- a fragmented urban water space."
+38075668,R1,Adaptation measures,institutional/policy
+38075668,R2,Adaptation measures,Structural / Physical Adaptation and Ecosystem-based Adaptaton and Technological Adaptation (= Water Sensitive Urban Design; WSUD)
+38075668,R3,Adaptation measures,"Technological adaptation: desalination plants; Institutional/Policy adaptation: urban water market trading schemes, investments in stormwater harvesting und waster water recycling schemes, coordination of leadership (Commissioner for Water Security, Department of Water as new leading urban water policy agent, leadership through informal networks, ), efforts to institutionalise WSUD through plans and certificates, local learning and action alliances, policy framework for securing water resources,"
+38075668,R4,Adaptation measures,"Stormwater harvesting, better governance"
+38075668,R5,Adaptation measures,"institutional/ policy adaptation -> decentralised government with wide diversity of knowledge, social learning and collaborative leadership - mix of decentralised and centralised government preferred // behavioral/ social adaptation -> continous learning and making timely decisions"
+38075668,R6,Adaptation measures,"governance initiatives enabling water-sensitive cities: funding schemes, establishment of authorities, institutes, informal networks; urban water market; policy frameworks and planning schemes; desalination plant;"
+38075668,R7,Adaptation measures,"A lot! Table 3 offers an overview. Including building of plants, networks and institutionalisation of water governance"
+38075668,R1,Circularity of water,Implicit: mentions water sensitive urban design
+38075668,R2,Circularity of water,"implicit (""water cyle"", ""water reuse"", ""harvesting and reuse technologies"")"
+38075668,R3,Circularity of water,Implicit; in the introduction they mention that a lack of understanding about urban water cycles is a barrier to implementing water sensitive urban design; and they mention waster water recycling several times
+38075668,R4,Circularity of water,Yes
+38075668,R5,Circularity of water,NO
+38075668,R6,Circularity of water,"Implicit: ""Adelaide has local governments playing a strong leadership role with regards to innovation around stormwater harvesting and reuse technologies"""
+38075668,R7,Circularity of water,Water cycle is mentioned (wastewater recycling as one core topic)
+38075668,R1,Climate change mentioned,Yes
+38075668,R2,Climate change mentioned,yes
+38075668,R3,Climate change mentioned,Yes
+38075668,R4,Climate change mentioned,Yes
+38075668,R5,Climate change mentioned,YES
+38075668,R6,Climate change mentioned,Yes
+38075668,R7,Climate change mentioned,Yes
+38075668,R1,Geographic location,Australia
+38075668,R2,Geographic location,"Australia, Australia"
+38075668,R3,Geographic location,"Australia, Oceania"
+38075668,R4,Geographic location,"Australia, Oceania"
+38075668,R5,Geographic location,"Australia, Oceania"
+38075668,R6,Geographic location,Australia
+38075668,R7,Geographic location,"Sydney, Adelaide, Melbourne, Australia"
+38075668,R1,Natural hazards,Floodings/ water scarcity/ drought
+38075668,R2,Natural hazards,"persistent drought, flooding (from extreme rainfall)"
+38075668,R3,Natural hazards,"drought, extreme rainfall, flooding"
+38075668,R4,Natural hazards,"Water scarcty, drought, extreme rainfall, flooding"
+38075668,R5,Natural hazards,droughts
+38075668,R6,Natural hazards,"met. drought,  hydrological drought, socio-economic drought; (urban flooding is mentioned also, but focus is on droughts)"
+38075668,R7,Natural hazards,Droughts
+38075668,R1,Population,Not specified
+38075668,R2,Population,not mentioned
+38075668,R3,Population,"5.5 Mio, 5.3 Mio, 1.4 Mio"
+38075668,R4,Population,1-5 million
+38075668,R5,Population,not mentioned
+38075668,R6,Population,1 - 5 million (Adelaide) & 5 - 10 million (Sydney & Melbourne)
+38075668,R7,Population,1.3 - 5.3 M
+38075668,R1,Research method,Qualitative Social Science
+38075668,R2,Research method,qualitative
+38075668,R3,Research method,Qualitative
+38075668,R4,Research method,Qualitative
+38075668,R5,Research method,qualitative
+38075668,R6,Research method,Qualitative
+38075668,R7,Research method,Stakeholder Interviews
+38075668,R1,Sustainability mentioned,Yes
+38075668,R2,Sustainability mentioned,yes
+38075668,R3,Sustainability mentioned,Yes
+38075668,R4,Sustainability mentioned,Yes
+38075668,R5,Sustainability mentioned,YES
+38075668,R6,Sustainability mentioned,Yes
+38075668,R7,Sustainability mentioned,"Yes, but really in the focus of the paper"
+38075668,R1,Type of case study analysis,Multi-case study
+38075668,R2,Type of case study analysis,comparitive case design (three cities)
+38075668,R3,Type of case study analysis,Multi-case design (comparative)
+38075668,R4,Type of case study analysis,Multi-case
+38075668,R5,Type of case study analysis,comparative case
+38075668,R6,Type of case study analysis,Comparative case design
+38075668,R7,Type of case study analysis,three Australian cities
+38075668,R1,Type of methodology,"comparative analysis, semi-structured interviews, document analysis"
+38075668,R2,Type of methodology,"face-to-face interviews and the analysis of policy reports, legislation, regulation and media documentation"
+38075668,R3,Type of methodology,"semi-structured interviews, literature analysis (policy reports, legislation, regulation, media documentation), lierature review (scientific literature), validation workshops, discussions with individuals"
+38075668,R4,Type of methodology,"Applying a framework, interviews"
+38075668,R5,Type of methodology,"application of fit-for purpose governance framework to three cities, governance mapping, evaluation of stakeholder strategies and perceptions, face-to-face interviews, analysis of policy reports (document analysis)"
+38075668,R6,Type of methodology,"interviews, document analysis"
+38075668,R7,Type of methodology,qualitative
+38075668,R1,Urban problems,governance structures
+38075668,R2,Urban problems,"running out of water, water scarcity"
+38075668,R3,Urban problems,"traditional water infrastructure insufficient, water scarcity,"
+38075668,R4,Urban problems,"centralisation, government fragmentation"
+38075668,R5,Urban problems,significant disconnect between local and state government agecies -> leads to gaps between urban water policy and practice
+38075668,R6,Urban problems,(not specifically urban problems): pressure due to extreme climatic conditions and security of water supplies
+38075668,R7,Urban problems,"- significant disconnect between local and state government agencies
+- local government initiatives results are not adopted or supported by the State Government"
+38078915,R1,Adaptation challenges,"poor collaboration between academia, citizens, adminitatrion"
+38078915,R2,Adaptation challenges,"Lack of holistic, integrated risk assessment frameworks/tools; Lack of fully understanding of the patterns of vulnerabilities and exposures; Insitutional challenges (e.g., there are laws, but they are neglected or there are laws, but they are not implemented); Structural challenges (e.g. buildings in risk areas, problems with the design of the drainage network or lack of maintenance of drainage network)"
+38078915,R3,Adaptation challenges,"Not explicitly called a challenge for adapatation, but a barrier for application of vulnerability assessments in a system, is that vulnerability and exposure assessment frameworks are often similar, but most of them are not applicable to different areas and different hazards. As causes for vulnerability, and so maybe implicitly as challenges for adaptation (to reduce vulnerability) are mentioned the low implementation of legislation, including urban planning, and the lack of regulation specific to drainage, poor collaboration between academia, citizens, and public/private administration, disconnection of urban and water resources planning,"
+38078915,R4,Adaptation challenges,"Income inequality, lack of investment and financing"
+38078915,R5,Adaptation challenges,flooding considered as hazard but city does not clearly define flood-prone areas
+38078915,R6,Adaptation challenges,costs
+38078915,R7,Adaptation challenges,"low implementation of legislation, including urban planning (i.e. the Master Plan) and the lack of regulation specific to drainage"
+38078915,R1,Adaptation measures,institutionall/ anticipatory
+38078915,R2,Adaptation measures,not sure if this assessment tool presented in the study counts as Technological Adaptation?
+38078915,R3,Adaptation measures,"None (it's about vulnerability, not adaptation)"
+38078915,R4,Adaptation measures,None
+38078915,R5,Adaptation measures,"conceptual approach -> search for vulnerabilities, hazards and exposure ---> reducing exposure // institutional adaptation (legislation, e.g. urban planning shift)"
+38078915,R6,Adaptation measures,"amelioration of the structure of urban drainage system, reduction of social and institutional vulnerabilities, combination of institutional and social strategies to provide better financial conditions and generate enhanced risk perception and coping capacity; reducing exposure of most affected groups"
+38078915,R7,Adaptation measures,no focus on adaptation. One detail: The Master Plan of Campina Grande regulates the maximum imperviousness of 80% of the area in each lot for private houses
+38078915,R1,Circularity of water,"Impliciti: ""...integration of urban planning and
+water resources management"""
+38078915,R2,Circularity of water,no
+38078915,R3,Circularity of water,No
+38078915,R4,Circularity of water,No
+38078915,R5,Circularity of water,NO
+38078915,R6,Circularity of water,No
+38078915,R7,Circularity of water,No
+38078915,R1,Climate change mentioned,Yes
+38078915,R2,Climate change mentioned,yes
+38078915,R3,Climate change mentioned,Yes
+38078915,R4,Climate change mentioned,Yes
+38078915,R5,Climate change mentioned,YES
+38078915,R6,Climate change mentioned,Yes
+38078915,R7,Climate change mentioned,Yes
+38078915,R1,Geographic location,"Campina Grande – Paraíba, Brazil, South America"
+38078915,R2,Geographic location,"Brazil, South America"
+38078915,R3,Geographic location,"Brazil, South America"
+38078915,R4,Geographic location,"Brazil, South America"
+38078915,R5,Geographic location,"Brazil, South-America"
+38078915,R6,Geographic location,Brazil
+38078915,R7,Geographic location,"Campina Grande, Brazil"
+38078915,R1,Natural hazards,Floodings/ water scarcity
+38078915,R2,Natural hazards,"long water scarcity periods, flooding episodes, landslides"
+38078915,R3,Natural hazards,"flooding, drought"
+38078915,R4,Natural hazards,"water scarcity, flooding, land slides"
+38078915,R5,Natural hazards,"water scarcity, flooding"
+38078915,R6,Natural hazards,urban flooding
+38078915,R7,Natural hazards,Flooding
+38078915,R1,Population,409.731
+38078915,R2,Population,"409,731 inhabitants"
+38078915,R3,Population,0.4 Mio
+38078915,R4,Population,400000
+38078915,R5,Population,"409,731 inhabitants (2019)"
+38078915,R6,Population,< 1 million
+38078915,R7,Population,420.000
+38078915,R1,Research method,Mix-methods
+38078915,R2,Research method,mixed-method (qualitative and quantitative)
+38078915,R3,Research method,Mixed qualitative and quantitative
+38078915,R4,Research method,Mixed
+38078915,R5,Research method,mixed
+38078915,R6,Research method,Mixed
+38078915,R7,Research method,Risk calculation
+38078915,R1,Sustainability mentioned,No
+38078915,R2,Sustainability mentioned,"no (only in titles of cited literatur, i.e. in the references)"
+38078915,R3,Sustainability mentioned,No
+38078915,R4,Sustainability mentioned,No
+38078915,R5,Sustainability mentioned,NO
+38078915,R6,Sustainability mentioned,No
+38078915,R7,Sustainability mentioned,No
+38078915,R1,Type of case study analysis,Single Case Study
+38078915,R2,Type of case study analysis,single case study
+38078915,R3,Type of case study analysis,Single-case
+38078915,R4,Type of case study analysis,Single Case
+38078915,R5,Type of case study analysis,single-case study
+38078915,R6,Type of case study analysis,Single-case design
+38078915,R7,Type of case study analysis,Single City
+38078915,R1,Type of methodology,integrated framework/ mapping/ participatory approach/objective methods
+38078915,R2,Type of methodology,"An integrated framework (""integrated participatory-fuzzy-entropy approach"") was developed by combining tools for decision analysis in environmental science (e.g. Shannon Entropy and Fuzzy Theory) and social science (e.g. Participatory Approach). Mixed qualitative and quantitative methods, namely focus groups, workshop and questionnaires, were held with stakeholders. Households interviews. Policymakers and specialists were contacted for data collection. International, local research and official data sources of Brazil were used and screened for data."
+38078915,R3,Type of methodology,"data collection, participatory approach, focus groups, workshops, questionaires, interviews, Shannon Entropy Method, mapping"
+38078915,R4,Type of methodology,"Interviews, GIS, spatial analysis"
+38078915,R5,Type of methodology,"citizen science study (participatory approach), GIS-MCDA, focus groups, workshop, questionnaire -> with citizen and stakeholders"
+38078915,R6,Type of methodology,"Participatory citizen science, questionnaires, expert workshops; vulnerability and exposure mapping based on GIS applying Shannon Entropy and Fuzzy Logic"
+38078915,R7,Type of methodology,quantitative (and qualitative pre-results)
+38078915,R1,Urban problems,drainage/  urbanisation/ social inequalities
+38078915,R2,Urban problems,lacks a suffcient flooding preparedness strategy for the population and has a weak integration of urban planning and water resources management
+38078915,R3,Urban problems,"water scarcity, lack in sufficient flooding preparedness, weak integration of urban planning and water resources management"
+38078915,R4,Urban problems,"Lack of drainage, impervious surfaces, lack of sewer infrastructure"
+38078915,R5,Urban problems,not mentioned
+38078915,R6,Urban problems,"lack of flooding preparedness strategies for the population, weak integration of urban planning and water resources management (open sewers, open garbage, low maintenance), soil sealing, low implementation of legislation, lack of regulations, poor collaboration between academia, citizens, and public/private administration"
+38078915,R7,Urban problems,"Overview in table 1: buildings in risk areas, problems with the drainage and catchments, legislation insufficient or neglected, soil sealing"
+38092379,R1,Adaptation challenges,public perception
+38092379,R2,Adaptation challenges,"Challenges regarding the desalination plant include problems of where to locate this plant because of densely populated areas near the coast, and because of this plant may also not be aesthetically pleasing, and the public may push back because
+of negative perceptions of the treatment and taste of desalinated water (=  community acceptance), as well as problems regarding getting the permits because of the various review cycles and feasibility studies that would have to be conducted. Other challenges include lack of inclusion of certain social aspects on the residential level, as well as a lack of household-level focus when planning for drought resilience (i.e., there could be unintended consequences when just looking at resilience on a community-level scale when planning)."
+38092379,R3,Adaptation challenges,"A problem in previous drought adaptation measures was the short-term nature of measures that were inadequeate, and the lack of long-term drought resilience measures included in the planning. As problems in the different water supply projects were mentioned that projects might cause a negative feedback loop if they compete over water resources (a river diversion and a river reservoir might additionally reduce water flow downstream in drought years, which negatively impacts the downstream communities), the brine from desalination plants could impact surrounding water bodies' water quality, complicated negotiations between agencies could cause a project to take longer to implement, limited space for constructing a desalination plant, negative perception of the treatment and taste of desalinated water by the public, desalination plant not aesthetically pleasing,"
+38092379,R4,Adaptation challenges,none
+38092379,R5,Adaptation challenges,water-related challenges are complex (due to increase of urban population and climate-related hazards) -> not more specific
+38092379,R6,Adaptation challenges,"regulations (permits, feasibility studies), space restrictions, costs, negative public perception & acceptance; institutional issues (state vs. local authority);"
+38092379,R7,Adaptation challenges,San Francisco Public Utilities Commission SFPUC focused on short-term measures
+38092379,R1,Adaptation measures,policy/institutional/anticipatory
+38092379,R2,Adaptation measures,Structural / physical adaptation; Institutional / Policy Adaptation; Technological Adaptation
+38092379,R3,Adaptation measures,"Institutional/Policy adaptation: bolstering water planning requirements, increasing water trading availability, increasing financial assets, water supply alternatives projects, water conservation techniques; Structural/Physical adaptation: river diversions, reservoir expansion; Technological adaptation: desalination plant, water recycling plant,"
+38092379,R4,Adaptation measures,"Wastewater reuse, desalination, water catchment, increasing reseviour capacity"
+38092379,R5,Adaptation measures,"institutional/ policy adaptation -> changes in urban water policies (findings as strategic guide for cities), consideration of tranditional and innovative water management strategies to adapt to changing climate conditions and population growth - priorization flexible, integrated water resource management"
+38092379,R6,Adaptation measures,"water conservation (rainwater harvesting, potable reuse, high-efficiency fixtures, rebates); additional river diversion; reservoir expansion; desalination plant; water recycling plant;"
+38092379,R7,Adaptation measures,"Overview in table 1. Conservation Techniques, new water sources (rivers, recycling, desalination), reservoir expansion"
+38092379,R1,Circularity of water,No: considers water management strategies such as desalination
+38092379,R2,Circularity of water,"implicit (""recycled treatment plants as an additional water source"")"
+38092379,R3,Circularity of water,"Implicit, mentions water recycling and waste water recycling"
+38092379,R4,Circularity of water,No
+38092379,R5,Circularity of water,NO
+38092379,R6,Circularity of water,"Implicit: ""water recycling plant"", ""potable reuse"""
+38092379,R7,Circularity of water,Water cycle is mentioned (wastewater recycling as one topic)
+38092379,R1,Climate change mentioned,Yes
+38092379,R2,Climate change mentioned,yes
+38092379,R3,Climate change mentioned,Yes
+38092379,R4,Climate change mentioned,Yes
+38092379,R5,Climate change mentioned,YES
+38092379,R6,Climate change mentioned,Yes
+38092379,R7,Climate change mentioned,Yes
+38092379,R1,Geographic location,"USA, North America"
+38092379,R2,Geographic location,"California, USA, North America"
+38092379,R3,Geographic location,"USA, North America"
+38092379,R4,Geographic location,"United States, North America"
+38092379,R5,Geographic location,"USA, North America"
+38092379,R6,Geographic location,USA
+38092379,R7,Geographic location,"San Francisco, North America"
+38092379,R1,Natural hazards,drought
+38092379,R2,Natural hazards,"increased temperatures, seasonal pattern shifts, increasing frequency and duration of droughts"
+38092379,R3,Natural hazards,drought
+38092379,R4,Natural hazards,drought
+38092379,R5,Natural hazards,"increased droughts, increased temperatures, seasonal pattern shifts"
+38092379,R6,Natural hazards,"Met. drought, hydrological drought, socio-economic drought"
+38092379,R7,Natural hazards,Droughts
+38092379,R1,Population,815.201
+38092379,R2,Population,"population of 815,201"
+38092379,R3,Population,0.8 Mio
+38092379,R4,Population,1 million
+38092379,R5,Population,"815,201 inhabitants (2021)"
+38092379,R6,Population,< 1 million
+38092379,R7,Population,1 M
+38092379,R1,Research method,Qualitative
+38092379,R2,Research method,qualitative
+38092379,R3,Research method,Mixed qualitative and quantitative
+38092379,R4,Research method,Mixed
+38092379,R5,Research method,quantitative
+38092379,R6,Research method,Qualitative
+38092379,R7,Research method,Modelling resilience of portfolios of measures
+38092379,R1,Sustainability mentioned,Yes
+38092379,R2,Sustainability mentioned,yes
+38092379,R3,Sustainability mentioned,Yes
+38092379,R4,Sustainability mentioned,Yes
+38092379,R5,Sustainability mentioned,YES
+38092379,R6,Sustainability mentioned,Yes
+38092379,R7,Sustainability mentioned,Yes
+38092379,R1,Type of case study analysis,Single Case Study
+38092379,R2,Type of case study analysis,single case study
+38092379,R3,Type of case study analysis,Single-case
+38092379,R4,Type of case study analysis,Single Case
+38092379,R5,Type of case study analysis,single-case study
+38092379,R6,Type of case study analysis,Single-case design
+38092379,R7,Type of case study analysis,Single City
+38092379,R1,Type of methodology,drought resilience matrix
+38092379,R2,Type of methodology,"development and validation of  a so called ""drought resilience matrix"" using a comprehensive approach integrating both ecological and socioeconomic factors ;  incorporating inputs from a wide range of stakeholders, scoring-method is used for evaluating the the three portfolios of water supply alternatives developed in the study"
+38092379,R3,Type of methodology,"Portfolio creation, computer modelling,"
+38092379,R4,Type of methodology,"Index approach, scoring, scenarios"
+38092379,R5,Type of methodology,"creation of drought resilience matrix, creation of drought scenarios"
+38092379,R6,Type of methodology,Qualitative drought resliience matrix based on document analysis in order to evaluate three adaptive water supply portfolios
+38092379,R7,Type of methodology,quantitative
+38092379,R1,Urban problems,urbanisation/ water pollution
+38092379,R2,Urban problems,water shortages
+38092379,R3,Urban problems,water scarcity
+38092379,R4,Urban problems,unclear
+38092379,R5,Urban problems,"increased urbanisation, increase of green house gas emissions through increased urbanisation"
+38092379,R6,Urban problems,dense population; water supply depending on surface waters; climate change stressing water infrastructure and watersheds
+38092379,R7,Urban problems,population increases and water supply is insufficient in drought periods
+38096217,R1,Adaptation challenges,"aging infraestructure, policies, and practices of urban water management and governance"
+38096217,R2,Adaptation challenges,"Challenges include local sense of urgency, behavioral internalization, consumer willingness to pay, and financial continuation. Lack of deploying technology on a commercial scale (Resource recovery regarding the depletion of phosphorous reserves from waste water)."
+38096217,R3,Adaptation challenges,"Challenges for Integrated Water Resources Management in Seoul are that a full-scale replacement or renovation of infrastructures to cope with changing conditions may not be economically or technically feasible in the short-term due to the large scale and centralized infrastructures of the city, past water policies have focused on the expansion of water infrastructure in a quantitative manner without deliberation for long-term sustainability, nutrient recovery from wastewater treatment still needs further research and improvement to become economically feasible and meet quality regulations, financial reasons hinder the large-scale improvement of the sewer system, low water pricing hinders secure reinvestment of resources for introducing new water infrastructure and improving old water facilities, installment of separate sewer systems project is limited to only small areas, low local sense of urgency and behavioral internalization, low consumer willingness to pay."
+38096217,R4,Adaptation challenges,"governance capacity, lack of urgency, willingness to pay"
+38096217,R5,Adaptation challenges,"local sense of urgency, behavioral internalization, consumer willingsness to pay, financial contiuation"
+38096217,R6,Adaptation challenges,low operation cost recovery hindering improvement of sewer system; local water policy limiting sewer maintenance and improvement; structural problems (misconnection of diffferent drainage types) hindering implementation of separate sewers; low local sense of urgency and behavioral internalization; low consumer willingness to pay; lack of financial continuation;
+38096217,R7,Adaptation challenges,"local sense of urgency, behavioral internalization, consumer willingness to pay, and financial continuation are identified as barriers limiting Seoul’s governance capacity."
+38096217,R1,Adaptation measures,stuctural/ policy/institutional
+38096217,R2,Adaptation measures,Structural / physical adaptation; Institutional / Policy Adaptation
+38096217,R3,Adaptation measures,Technological adaptation: nutrient (phosporus) recovery from wastewater; Physical/Structural adaptation: installment of separate sewer systems
+38096217,R4,Adaptation measures,"wastewater recovery, stormwater seperation,"
+38096217,R5,Adaptation measures,institutional/ policy adaptation -> Integrated Water Resource Management // structural/ physical adaptation -> wastewater treatment and infrastructure
+38096217,R6,Adaptation measures,"renovation / replacement of aged sewer system infrastructure, replacing combined sewers with separate sewers; strong governance for raising consumer willingness to pay and financial continuation;"
+38096217,R7,Adaptation measures,"nutrient recovery from wastewater, stormwater separation, and operation cost recovery of water and sanitation services"
+38096217,R1,Circularity of water,"Explicit: ""...diagnostic
+frameworks to assess the urban water cycle management and governance"""
+38096217,R2,Circularity of water,no
+38096217,R3,Circularity of water,"Implicit, they mention ""urban water cycle"" in describing the City Blueprint Framework which assesses the urban water cycle, two wimes (once in the abstract, once in a figure caption)."
+38096217,R4,Circularity of water,No
+38096217,R5,Circularity of water,Explicit
+38096217,R6,Circularity of water,No
+38096217,R7,Circularity of water,Water cycle is mentioned (wastewater recycling as one topic)
+38096217,R1,Climate change mentioned,Yes
+38096217,R2,Climate change mentioned,yes
+38096217,R3,Climate change mentioned,Yes
+38096217,R4,Climate change mentioned,Yes
+38096217,R5,Climate change mentioned,YES
+38096217,R6,Climate change mentioned,Yes
+38096217,R7,Climate change mentioned,Yes
+38096217,R1,Geographic location,"Sout Korea, Asia"
+38096217,R2,Geographic location,"Korea, Asia"
+38096217,R3,Geographic location,"South Korea, Asia"
+38096217,R4,Geographic location,"South Korea, Asia"
+38096217,R5,Geographic location,"South Korea, Asia"
+38096217,R6,Geographic location,South Korea
+38096217,R7,Geographic location,"Seoul, S. Korea (and London, NYC, Istanbul)"
+38096217,R1,Natural hazards,Floodings/ fresh water availability
+38096217,R2,Natural hazards,precipitation and air temperature records; increased frequency and intensity of torrential rainfall in summer; greater intra-annual rainfall variability; rapid increase in air temperature
+38096217,R3,Natural hazards,"torrential rainfall,"
+38096217,R4,Natural hazards,"water availability, flooding, heat risk"
+38096217,R5,Natural hazards,"increase of air temperature, water scarcity, flood risk"
+38096217,R6,Natural hazards,"flooding, water scarcity (+ water quality and heat; but that's out of our scope)"
+38096217,R7,Natural hazards,"Droughts, Heat and Flooding"
+38096217,R1,Population,"9,602,826"
+38096217,R2,Population,around 10 million
+38096217,R3,Population,9.3 Mio
+38096217,R4,Population,25 million
+38096217,R5,Population,"101,120,70 inhabitants (2017)"
+38096217,R6,Population,> 10 million
+38096217,R7,Population,9.5 M
+38096217,R1,Research method,Qualitative
+38096217,R2,Research method,mixed-method (qualitative and quantitative)
+38096217,R3,Research method,Qualitative
+38096217,R4,Research method,Qualitative
+38096217,R5,Research method,quantitative
+38096217,R6,Research method,Mixed
+38096217,R7,Research method,City Blueprint Approach (index calculation)
+38096217,R1,Sustainability mentioned,Yes
+38096217,R2,Sustainability mentioned,yes
+38096217,R3,Sustainability mentioned,Yes
+38096217,R4,Sustainability mentioned,Yes
+38096217,R5,Sustainability mentioned,YES
+38096217,R6,Sustainability mentioned,Yes
+38096217,R7,Sustainability mentioned,Yes
+38096217,R1,Type of case study analysis,Single Case Study
+38096217,R2,Type of case study analysis,comparitive case design
+38096217,R3,Type of case study analysis,"Single-case, but compared to other cities with literature"
+38096217,R4,Type of case study analysis,Single Case
+38096217,R5,Type of case study analysis,single-case study
+38096217,R6,Type of case study analysis,Single-case design
+38096217,R7,Type of case study analysis,Single City (But results are also compared with three cities)
+38096217,R1,Type of methodology,City Blueprint approach (Combined diagnostic frameworks)
+38096217,R2,Type of methodology,"using a ""Trends and Pressures Framework"" (TPF),  a ""City Blueprint Framework"" (CBF), and a ""Governance Capacity Framework"" (GCF); collecting data from public resources and by interviewing experts; indicator calculations; analysis of policy documents and scientific literature; qualitative semi-structured interviews and surveys with experts;"
+38096217,R3,Type of methodology,"Questionaires, City Blueprint Approach, assigning scores to indicators, interviews, analysis of policy documents and scientific literature, semi-structured interviews, surveys"
+38096217,R4,Type of methodology,"Index approach, scoring"
+38096217,R5,Type of methodology,City Blueprint Approach (questionnaires)
+38096217,R6,Type of methodology,City Blueprint Approach: quantitative index for the sustainability of urban water management based on indicators derived from city authority data and qualitative expert interviews
+38096217,R7,Type of methodology,quantitative
+38096217,R1,Urban problems,water management/ water governance
+38096217,R2,Urban problems,"elevated housing prices; urban sprawl and large satellite cities; increases in energy consumption; health problems (e.g., heat strokes), and surface water quality deterioration; water scarcity, flood risk, wastewater treatment, solid waste treatment, urban heat island (UHI) effect; education rate, political instability, economic pressure"
+38096217,R3,Urban problems,"rapid urbanization, urban heat, high energy consumption, health problems (heat strokes), surface water quality deterioration, combined sewer overflow, urban water challenges in one of the assessment frameworks: water scarcity, flood risk, wastewater treatment, solid waste treatment, urban heat island"
+38096217,R4,Urban problems,"Rapid urbanisation, aging infrastructure"
+38096217,R5,Urban problems,"problems due to its status as megacity (scale and complexity for coping with impeding challenges), rapid growth of population, elevated housing prices, control of urban sprawl"
+38096217,R6,Urban problems,"aging infrastructures, evolving social demands, complex geomorphology, high spatiotemporal variability in hydro-climatic conditions, urbanization, urban heat island, energy consumption, health problems, surface water quality deterioration"
+38096217,R7,Urban problems,"water scarcity, flood risk, wastewater treatment, solid waste treatment, and UHI"
