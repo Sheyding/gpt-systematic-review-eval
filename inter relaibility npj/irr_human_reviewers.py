@@ -1,8 +1,9 @@
 """
 Inter-rater reliability among the seven human reviewers on the ten validation papers.
 
-Reproduces Supplementary Table SX and the supporting numbers quoted in the reply to
-Reviewer 2, Comment 3 (npj Urban Sustainability revision, Nayak et al.).
+Reproduces the statistics of Supplementary Table ST2 (sheet 'Table SX' of the output; formatted
+for the Supplement by make_supplementary_table_ST2.py) and the supporting numbers quoted in the
+reply to Reviewer 2, Comment 3 (npj Urban Sustainability revision, Nayak et al.).
 
 Input
     Sheet 'Coded answers' of 'Copy of Inter-rater_reliability_human_reviewers.xlsx'
