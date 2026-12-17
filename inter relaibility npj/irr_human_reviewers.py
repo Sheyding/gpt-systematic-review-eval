@@ -6,7 +6,7 @@ for the Supplement by make_supplementary_table_ST2.py) and the supporting number
 reply to Reviewer 2, Comment 3 (npj Urban Sustainability revision, Nayak et al.).
 
 Input
-    Sheet 'Coded answers' of 'Copy of Inter-rater_reliability_human_reviewers.xlsx'
+    Sheet 'Coded answers' of 'Inter-rater_reliability_human_reviewers.xlsx' (built by build_coded_answers.py)
     (one row per paper x question x reviewer). Column 'Coded value' holds the category;
     multi-category answers are separated by ';'. '(not codable)' marks answers outside the
     response scheme, '(none)' marks an empty answer to a multi-category question.
@@ -16,7 +16,7 @@ Statistics
     - Single-category questions: '(not codable)' is treated as missing; alpha uses the nominal distance.
     - Multi-category questions: kappa and AC1 are computed for each category (reported vs not
       reported) and averaged over categories; alpha uses the MASI distance (Passonneau 2006);
-      '(none)' is an empty set. Observed agreement is the mean pairwise Jaccard similarity.
+      '(none)' is an empty set and '(not codable)' is treated as missing. Observed agreement is the mean pairwise Jaccard similarity.
     - 95% confidence intervals: bias-corrected and accelerated (BCa) bootstrap (Efron 1987),
       resampling the ten papers, 5000 draws, fixed seed. Plain percentile intervals are biased
       downward here, because resampling ten papers with replacement leaves fewer distinct papers,
@@ -27,7 +27,7 @@ Output
     'Table SX', 'Per-category kappa', 'Reviewer coverage'.
 
 Usage
-    python irr_human_reviewers.py ["path/to/Copy of Inter-rater_reliability_human_reviewers.xlsx"]
+    uv run python irr_human_reviewers.py ["path/to/Inter-rater_reliability_human_reviewers.xlsx"]
     Requires pandas, numpy, scipy, openpyxl. Close the workbook in Excel before running.
 """
 import itertools
@@ -187,7 +187,7 @@ def main(xlsx):
                          share=dict(zip(cats, (tab.sum(0) / tab.sum()).round(2)))))
 
     for q, label, group in MULTI:
-        s = df[df.Question == q]
+        s = df[(df.Question == q) & ~df['Coded value'].isin(MISSING)]
         units = [[to_set(v) for v in s.loc[s['Paper ID'] == p, 'Coded value']] for p in papers]
         cats = sorted({c for u in units for v in u for c in v})
         # papers x categories x (reported, not reported)
@@ -202,7 +202,8 @@ def main(xlsx):
         al = bca_ci(make_alpha(units, masi), n_pap, rng)
         rows.append(dict(label=label, group=group, fmt='multiple', K=len(cats), agree=jac,
                          k=k, ac1=a1, alpha=al,
-                         unanimous=sum(len(set(u)) == 1 for u in units), missing=0))
+                         unanimous=sum(len(set(u)) == 1 for u in units),
+                         missing=len(df[df.Question == q]) - len(s)))
         for j, c in enumerate(cats):
             percat.append(dict(question=label, category=c,
                                share_reported=t[:, j, 0].sum() / t[:, j].sum(),
@@ -213,6 +214,8 @@ def main(xlsx):
             rec, ncat = [], []
             for p in papers:
                 g = s[s['Paper ID'] == p]
+                if not (g.Reviewer == r).any():
+                    continue
                 own = to_set(g.loc[g.Reviewer == r, 'Coded value'].iloc[0])
                 others = frozenset().union(*[to_set(v) for v in g.loc[g.Reviewer != r, 'Coded value']])
                 ncat.append(len(own))
@@ -270,7 +273,7 @@ def main(xlsx):
 
 if __name__ == '__main__':
     path = sys.argv[1] if len(sys.argv) > 1 else \
-        Path(__file__).with_name('Copy of Inter-rater_reliability_human_reviewers.xlsx')
+        Path(__file__).with_name('Inter-rater_reliability_human_reviewers.xlsx')
     try:
         main(path)
     except PermissionError:

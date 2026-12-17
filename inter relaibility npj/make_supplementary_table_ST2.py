@@ -28,7 +28,7 @@ TITLE = ('Supplementary Table ST2. Agreement among the seven human reviewers on 
 # label in irr_results.xlsx -> (label in ST2, footnote marks)
 LABELS = {
     'Research method': ('Research method', ''),
-    'Type of methodology': ('Type of methodology', ''),
+    'Type of methodology': ('Type of methodology', 'e'),
     'Type of case study analysis': ('Type of case study analysis', 'e'),
     'collapsed: single vs multiple': ('collapsed: single vs multiple', ''),
     'Geographic location (country)': ('Geographic location (country)', 'f'),
@@ -38,9 +38,9 @@ LABELS = {
     'Circularity of water': ('Circularity of water', 'e'),
     'collapsed: mentioned vs not': ('collapsed: mentioned vs not', ''),
     'Natural hazards': ('Natural hazards', ''),
-    'Urban development constraints (Table 1)': ('Urban development constraints (Table 1)', ''),
+    'Urban development constraints (Table 1)': ('Urban development constraints (Table 1)', 'e'),
     'CCA measures (Table 2)': ('CCA measures (Table 2)', ''),
-    'CCA challenges (Table 3)': ('CCA challenges (Table 3)', ''),
+    'CCA challenges (Table 3)': ('CCA challenges (Table 3)', 'e'),
 }
 GROUPS = {
     'short-answer (majority vote)': 'Short-answer questions (reference in the LLM validation: '
@@ -65,10 +65,8 @@ FOOTNOTES = [
           'resamples of the ten articles. With ten articles the intervals are wide. Verbal labels '
           'used in the text follow Landis & Koch (1977): <0 poor, 0.00–0.20 slight, 0.21–0.40 fair, '
           '0.41–0.60 moderate, 0.61–0.80 substantial, >0.80 almost perfect.'),
-    ('e', 'Answers outside the response scheme were treated as missing: {case} of 70 for type of '
-          'case study analysis ({case_c} of 70 in the collapsed version) and {circ} of 70 for '
-          'circularity of water. "Collapsed" rows merge response options to show where '
-          'disagreement arises.'),
+    ('e', 'Answers outside the response scheme (Supplementary Table ST3) were treated as missing: {missing}. '
+          '"Collapsed" rows merge response options to show where disagreement arises.'),
     ('f', 'Reported population binned into <1 million, 1–5 million, 5–10 million and ≥10 million. '
           'For multi-city or multi-country studies, the combination of classes or countries was '
           'treated as one answer.'),
@@ -87,10 +85,17 @@ def load(path):
     if unknown:
         sys.exit(f'Unexpected questions in {path}: {sorted(unknown)}')
     missing = df.set_index('key')['Missing answers (of 70)']
+    keys = df.key.tolist()
+    parts = []
+    for i, (key, n) in enumerate(missing.items()):
+        if n and not key.startswith('collapsed'):
+            label = LABELS[key][0]
+            text = f'{n} of 70 for {label if label[:2].isupper() else label[0].lower() + label[1:]}'
+            if i + 1 < len(keys) and keys[i + 1].startswith('collapsed'):
+                text += f' ({missing.iloc[i + 1]} of 70 in the collapsed version)'
+            parts.append(text)
     notes = dict(FOOTNOTES)
-    notes['e'] = notes['e'].format(case=missing['Type of case study analysis'],
-                                   case_c=missing['collapsed: single vs multiple'],
-                                   circ=missing['Circularity of water'])
+    notes['e'] = notes['e'].format(missing='; '.join(parts) if parts else 'none')
     return df, [(m, notes[m]) for m, _ in FOOTNOTES]
 
 
