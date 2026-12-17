@@ -43,8 +43,8 @@ LABELS = {
     'CCA challenges (Table 3)': ('CCA challenges (Table 3)', 'e'),
 }
 GROUPS = {
-    'short-answer (majority vote)': 'Short-answer questions (reference in the LLM validation: '
-                                    'majority vote of the seven reviewers)',
+    'short-answer (majority vote)': 'Optional questions, three of them binary (reference in the LLM '
+                                    'validation: majority vote of the seven reviewers)',
     'descriptive (union)': 'Descriptive questions (reference in the LLM validation: union of the '
                            'answers of all seven reviewers)',
 }
