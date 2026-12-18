@@ -40,6 +40,7 @@ import re
 import matplotlib.colors as colors
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.gridspec import GridSpec
 import pandas as pd
 from scipy.stats import chi2_contingency
 
@@ -257,13 +258,17 @@ plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
 cmap = plt.get_cmap("PiYG")
 norm = colors.LogNorm(vmin=0.5, vmax=2)
 
+BAR_COLOR = "#E08214"  # orange
+
+# One figure, one GridSpec row with the three panels side by side
 fig = plt.figure(figsize=(7.2, 3.3))
-gs = fig.add_gridspec(1, 3, width_ratios=[0.62, 1, 1], wspace=0.62)
+gs = GridSpec(1, 3, figure=fig, width_ratios=[0.62, 1, 1], wspace=0.62,
+              left=0.08, right=0.90, top=0.80, bottom=0.25)
 
 # (a) number of challenge categories per article
-ax0 = fig.add_subplot(gs[0])
+ax0 = fig.add_subplot(gs[0, 0])
 values, counts = np.unique(k_article, return_counts=True)
-ax0.bar(values, counts, color="#4a7c8c", width=0.75)
+ax0.bar(values, counts, color=BAR_COLOR, width=0.75)
 ax0.set_xlabel("Challenge categories\nper article")
 ax0.set_ylabel("Articles")
 ax0.set_xticks(range(1, int(k_article.max()) + 1))
@@ -271,13 +276,14 @@ ax0.spines[["top", "right"]].set_visible(False)
 ax0.set_title(
     f"{(k_article >= 2).mean() * 100:.0f}% of articles report\n≥2 categories", loc="left"
 )
-ax0.text(-0.35, 1.02, "a", transform=ax0.transAxes, fontweight="bold", fontsize=9)
 
 # (b, c) lower-triangle association heatmaps
-for j, (level, title, letter) in enumerate(
-    [("article", "Same article", "b"), ("measure", "Same measure", "c")]
+heat_axes = []
+for j, (level, title) in enumerate(
+    [("article", "Same article"), ("measure", "Same measure")]
 ):
-    ax = fig.add_subplot(gs[j + 1])
+    ax = fig.add_subplot(gs[0, j + 1])
+    heat_axes.append(ax)
     N, n, table = results[level]
     M = np.full((7, 7), np.nan)
     Q = np.full((7, 7), np.nan)
@@ -309,15 +315,32 @@ for j, (level, title, letter) in enumerate(
         spine.set_visible(False)
     ax.tick_params(length=0)
     ax.set_title(f"{title}\n(N = {N:,} {level}s)", loc="left")
-    ax.text(-0.55, 1.02, letter, transform=ax.transAxes, fontweight="bold", fontsize=9)
 
-cax = fig.add_axes([0.93, 0.38, 0.012, 0.42])
+# The heatmaps keep square cells, which shrinks their boxes vertically.
+# Draw once, then give panel (a) and the colour bar the heatmaps' height.
+fig.canvas.draw()
+heat_box = heat_axes[0].get_position()
+a_box = ax0.get_position()
+ax0.set_position([a_box.x0, heat_box.y0, a_box.width, heat_box.height])
+c_box = heat_axes[1].get_position()
+cax = fig.add_axes([c_box.x1 + 0.03, heat_box.y0, 0.012, heat_box.height])
 cbar = fig.colorbar(im, cax=cax)
 cbar.set_ticks([0.5, 1, 2])
 cbar.set_ticklabels(["≤0.5", "1", "2"])
 cbar.minorticks_off()
 cbar.set_label("Association strength")
 cbar.outline.set_visible(False)
+
+# Panel letters: all on one line just above the tallest title, each at the
+# left edge of its panel (tick labels included)
+fig.canvas.draw()
+renderer = fig.canvas.get_renderer()
+to_fig = fig.transFigure.inverted()
+boxes = [ax.get_tightbbox(renderer).transformed(to_fig) for ax in [ax0] + heat_axes]
+letter_y = max(b.y1 for b in boxes) + 0.02
+for box, letter in zip(boxes, ["a", "b", "c"]):
+    fig.text(box.x0, letter_y, letter, fontweight="bold", fontsize=9,
+             ha="left", va="bottom")
 
 # Asterisk: Benjamini-Hochberg-adjusted q < 0.05 across the 21 category pairs
 plt.savefig("Challenge vs Challenge Heatmap_associations.svg", bbox_inches="tight")
