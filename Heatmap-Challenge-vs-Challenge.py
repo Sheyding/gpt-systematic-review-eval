@@ -40,6 +40,7 @@ import re
 import matplotlib.colors as colors
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.gridspec import GridSpec
 import pandas as pd
 from scipy.stats import chi2_contingency
 
@@ -257,27 +258,40 @@ plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
 cmap = plt.get_cmap("PiYG")
 norm = colors.LogNorm(vmin=0.5, vmax=2)
 
-fig = plt.figure(figsize=(7.2, 3.3))
-gs = fig.add_gridspec(1, 3, width_ratios=[0.62, 1, 1], wspace=0.62)
+BAR_COLOR = "#8594b3"
 
-# (a) number of challenge categories per article
-ax0 = fig.add_subplot(gs[0])
+# One figure, one GridSpec: panel (a) in the top third, panels (b) and (c)
+# side by side in the bottom two thirds
+fig = plt.figure(figsize=(7.2, 6.4))
+gs = GridSpec(2, 2, figure=fig, height_ratios=[1, 2], width_ratios=[1, 1],
+              left=0.17, right=0.86, top=0.94, bottom=0.14,
+              hspace=0.55, wspace=0.85)
+
+# (a) number of challenge categories per article, horizontal bars
+ax0 = fig.add_subplot(gs[0, :])
 values, counts = np.unique(k_article, return_counts=True)
-ax0.bar(values, counts, color="#4a7c8c", width=0.75)
-ax0.set_xlabel("Challenge categories\nper article")
-ax0.set_ylabel("Articles")
-ax0.set_xticks(range(1, int(k_article.max()) + 1))
+ax0.barh(values, counts, color=BAR_COLOR, height=0.7)
+ax0.set_yticks(values)
+ax0.invert_yaxis()
+ax0.set_ylabel("Challenge categories\nper article")
+ax0.set_xlabel("Articles")
 ax0.spines[["top", "right"]].set_visible(False)
+for v, c in zip(values, counts):
+    ax0.text(c + counts.max() * 0.01, v, f"{c}", va="center", ha="left", fontsize=6.5)
+ax0.set_xlim(0, counts.max() * 1.08)
 ax0.set_title(
-    f"{(k_article >= 2).mean() * 100:.0f}% of articles report\n≥2 categories", loc="left"
+    f"{(k_article >= 2).mean() * 100:.0f}% of articles report ≥2 challenge categories "
+    f"(N = {len(k_article):,} articles)",
+    loc="left",
 )
-ax0.text(-0.35, 1.02, "a", transform=ax0.transAxes, fontweight="bold", fontsize=9)
 
 # (b, c) lower-triangle association heatmaps
-for j, (level, title, letter) in enumerate(
-    [("article", "Same article", "b"), ("measure", "Same measure", "c")]
+heat_axes = []
+for j, (level, title) in enumerate(
+    [("article", "Same article"), ("measure", "Same measure")]
 ):
-    ax = fig.add_subplot(gs[j + 1])
+    ax = fig.add_subplot(gs[1, j])
+    heat_axes.append(ax)
     N, n, table = results[level]
     M = np.full((7, 7), np.nan)
     Q = np.full((7, 7), np.nan)
@@ -302,22 +316,60 @@ for j, (level, title, letter) in enumerate(
     ax.set_xticks(range(6))
     ax.set_xticklabels(tick_labels[:6], rotation=50, ha="right", rotation_mode="anchor")
     ax.set_yticks(range(1, 7))
-    ax.set_yticklabels(tick_labels[1:])
+    # (b) and (c) share their rows, so only (b) carries the row labels
+    ax.set_yticklabels(tick_labels[1:] if j == 0 else [])
     ax.set_xlim(-0.5, 5.5)
     ax.set_ylim(6.5, 0.5)
     for spine in ax.spines.values():
         spine.set_visible(False)
     ax.tick_params(length=0)
     ax.set_title(f"{title}\n(N = {N:,} {level}s)", loc="left")
-    ax.text(-0.55, 1.02, letter, transform=ax.transAxes, fontweight="bold", fontsize=9)
 
-cax = fig.add_axes([0.93, 0.38, 0.012, 0.42])
+# Size and place (b) and (c) from the width of panel (a): (b), with its tick
+# labels, starts at the left edge of (a); the colour bar's labels end at the
+# right edge of (a); (b) and (c) get the same size, with square cells, and a
+# fixed gap between them; both hang from the top of the bottom two thirds.
+fig.canvas.draw()
+renderer = fig.canvas.get_renderer()
+to_fig = fig.transFigure.inverted()
+a_full = ax0.get_tightbbox(renderer).transformed(to_fig)
+cbar_w, cbar_pad, cbar_label = 0.012, 0.015, 0.075  # colour bar, its gap, its labels
+gap_bc = 0.05                                         # gap between (b) and (c)
+label_w = []
+for ax in heat_axes:
+    box = ax.get_position()
+    tight = ax.get_tightbbox(renderer).transformed(to_fig)
+    label_w.append(max(box.x0 - tight.x0, 0))  # room taken by tick labels on the left
+fig_w, fig_h = fig.get_size_inches()
+w = (a_full.x1 - a_full.x0 - sum(label_w) - gap_bc
+     - cbar_pad - cbar_w - cbar_label) / 2
+h = w * fig_w / fig_h                    # square in inches, so cells stay square
+top = gs[1, 0].get_position(fig).y1
+x = a_full.x0
+for ax, lw in zip(heat_axes, label_w):
+    ax.set_position([x + lw, top - h, w, h])
+    x = x + lw + w + gap_bc
+heat_box = heat_axes[1].get_position()
+cax = fig.add_axes([heat_box.x1 + cbar_pad, heat_box.y0, cbar_w, heat_box.height])
 cbar = fig.colorbar(im, cax=cax)
 cbar.set_ticks([0.5, 1, 2])
 cbar.set_ticklabels(["≤0.5", "1", "2"])
 cbar.minorticks_off()
 cbar.set_label("Association strength")
 cbar.outline.set_visible(False)
+
+# Panel letters: (a) above its title; (b) and (c) on one common line above
+# the taller of their titles; all at the left edge of their panel
+fig.canvas.draw()
+renderer = fig.canvas.get_renderer()
+a_box = ax0.get_tightbbox(renderer).transformed(to_fig)
+bc_boxes = [ax.get_tightbbox(renderer).transformed(to_fig) for ax in heat_axes]
+fig.text(a_box.x0, a_box.y1 + 0.012, "a", fontweight="bold", fontsize=9,
+         ha="left", va="bottom")
+bc_y = max(b.y1 for b in bc_boxes) + 0.012
+for box, letter in zip(bc_boxes, ["b", "c"]):
+    fig.text(box.x0, bc_y, letter, fontweight="bold", fontsize=9,
+             ha="left", va="bottom")
 
 # Asterisk: Benjamini-Hochberg-adjusted q < 0.05 across the 21 category pairs
 plt.savefig("Challenge vs Challenge Heatmap_associations.svg", bbox_inches="tight")
